@@ -1,0 +1,544 @@
+/*
+This MapCSS style is inspired in the style used in document "Caracterização das
+redes de transporte e distribuição de energia elétrica" (CARE) by Electricidade dos
+Açores (EDA), the power utility company that operates in the Azores region.
+
+This style combines two different views:
+- In a close-up view, it shows the unifilar diagrams of substations, implemented
+in ../unifilar/unifilar.mapcss.
+- In a broader view, it uses the color codes and symbols used in Network Maps in
+CARE documents, which can be summarized as:
+  - Each circuit has a specific color.
+  - Regarding MV/LV substations/transformers, public ones are triangles and
+  private ones are squares.
+  - Switches are black circles.
+    - Remotely-controllable switches are black rectangles with black triangles
+    on their sides. 
+*/
+
+@import "../unifilar/unifilar.mapcss";
+
+canvas {
+    fill-color: white;
+}
+
+way["construction:power"=cable]{
+    dashes: 9;
+}
+
+relation[boundary=administrative] >[role=outer] way {
+    color: black;
+    width: 1;
+    right-casing-opacity: 0;
+}
+
+relation[boundary=administrative] >[role=outer] way::core_boundary {
+    opacity: 0;
+}
+
+way[power=line],
+way["construction:power"=line],
+way[power=minor_line],
+way["construction:power"=minor_line],
+way[power=cable],
+way["construction:power"=cable]
+{
+    fill-extend: 15;
+    color: black;
+    width: 2;
+}
+
+way|z20-[power=line],
+way|z20-["construction:power"=line],
+way|z20-[power=minor_line],
+way|z20-["construction:power"=minor_line],
+way|z20-[power=cable],
+way|z20-["construction:power"=cable]
+{
+    text: eval(upper(any(tag("name"), tag("ref"))));
+    text-color: black;
+    text-offset: 10;
+    font-size: 11;
+}
+
+way["construction:power"=line], way[power=line][disused=yes],
+way["construction:power"=minor_line], way[power=minor_line][disused=yes],
+way["construction:power"=cable], way[power=cable][disused=yes]
+{
+    opacity: 0.3;
+}
+
+/** Santa Maria **/
+relation[power=circuit][name="Aeroporto - Figueiral"      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Aeroporto - Figueiral\"      )")] >[index=1] node { circuit_color: #AF5ABC; }
+relation[power=circuit][name="Aeroporto - Santa Bárbara 1"] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Aeroporto - Santa Bárbara 1\")")] >[index=1] node { circuit_color: #FF0000; }
+relation[power=circuit][name="Aeroporto - Santa Bárbara 2"] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Aeroporto - Santa Bárbara 2\")")] >[index=1] node { circuit_color: #1E90FF; }
+relation[power=circuit][name="Aeroporto - Santa Bárbara 3"] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Aeroporto - Santa Bárbara 3\")")] >[index=1] node { circuit_color: #008000; }
+relation[power=circuit][name="Aeroporto 1"                ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Aeroporto 1\"                )")] >[index=1] node { circuit_color: #FF00FF; }
+relation[power=circuit][name="Aeroporto 2"                ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Aeroporto 2\"                )")] >[index=1] node { circuit_color: #00FFFF; }
+relation[power=circuit][name="Aeroporto 3"                ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Aeroporto 3\"                )")] >[index=1] node { circuit_color: #9ACD32; }
+relation[power=circuit][name="Aeroporto 4"                ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Aeroporto 4\"                )")] >[index=1] node { circuit_color: #FF8C00; }
+relation[power=circuit][name="Aeroporto 5"                ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Aeroporto 5\"                )")] >[index=1] node { circuit_color: #0000BF; }
+
+/** São Miguel **/
+relation[power=circuit][name="Caldeirão - Aeroporto"            ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Caldeirão - Aeroporto\"            )")] >[index=1] node,
+relation[power=circuit][name="Caldeirão - Foros"                ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Caldeirão - Foros\"                )")] >[index=1] node,
+relation[power=circuit][name="Caldeirão - Lagoa 1"              ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Caldeirão - Lagoa 1\"              )")] >[index=1] node,
+relation[power=circuit][name="Caldeirão - Lagoa 2"              ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Caldeirão - Lagoa 2\"              )")] >[index=1] node,
+relation[power=circuit][name="Caldeirão - Milhafres"            ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Caldeirão - Milhafres\"            )")] >[index=1] node,
+relation[power=circuit][name="Caldeirão - São Roque"            ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Caldeirão - São Roque\"            )")] >[index=1] node,
+relation[power=circuit][name="Graminhais - Ponta Garça"         ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Graminhais - Ponta Garça\"         )")] >[index=1] node,
+relation[power=circuit][name="Lagoa - Foros"                    ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Lagoa - Foros\"                    )")] >[index=1] node,
+relation[power=circuit][name="Lagoa - Ponta Garça / Vila Franca"] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Lagoa - Ponta Garça / Vila Franca\")")] >[index=1] node,
+relation[power=circuit][name="Milhafres - São Roque"            ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Milhafres - São Roque\"            )")] >[index=1] node,
+relation[power=circuit][name="Ponta Delgada - Aeroporto"        ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Delgada - Aeroporto\"        )")] >[index=1] node,
+relation[power=circuit][name="Ponta Delgada - Milhafres 1"      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Delgada - Milhafres 1\"      )")] >[index=1] node,
+relation[power=circuit][name="Ponta Delgada - Milhafres 2"      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Delgada - Milhafres 2\"      )")] >[index=1] node,
+relation[power=circuit][name="SOGEO - Foros"                    ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"SOGEO - Foros\"                    )")] >[index=1] node { circuit_color: #d02090; }
+relation[power=circuit][name="Pico Vermelho - Foros"            ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Pico Vermelho - Foros\"    )")] >[index=1] node { circuit_color: #b80021; }
+relation[power=circuit][name="Lagoa - Livramento"               ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Lagoa - Livramento\"       )")] >[index=1] node { circuit_color: #acfe2e; }
+relation[power=circuit][name="Lagoa - Vila Franca"              ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Lagoa - Vila Franca\"      )")] >[index=1] node { circuit_color: #00cdd1; }
+relation[power=circuit][name="Lagoa - Cabouco"                  ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Lagoa - Cabouco\"          )")] >[index=1] node { circuit_color: #d8bed8; }
+relation[power=circuit][name="Milhafres - Sete Cidades"         ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Milhafres - Sete Cidades\" )")] >[index=1] node { circuit_color: #00be00; }
+relation[power=circuit][name="Milhafres - Capelas"              ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Milhafres - Capelas\"      )")] >[index=1] node { circuit_color: #ffd600; }
+relation[power=circuit][name="Milhafres - Covoada"              ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Milhafres - Covoada\"      )")] >[index=1] node { circuit_color: #a0522d; }
+relation[power=circuit][name="Milhafres - Remédios"             ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Milhafres - Remédios\"     )")] >[index=1] node { circuit_color: #a01ff0; }
+relation[power=circuit][name="Milhafres - Livramento"           ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Milhafres - Livramento\"   )")] >[index=1] node { circuit_color: #2d8a57; }
+relation[power=circuit][name="Caldeirão - Ribeira Seca"         ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Caldeirão - Ribeira Seca\" )")] >[index=1] node { circuit_color: #9acc31; }
+relation[power=circuit][name="Caldeirão - Livramento"           ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Caldeirão - Livramento\"   )")] >[index=1] node { circuit_color: #ffddad; }
+relation[power=circuit][name="Caldeirão - Fenais da Luz"        ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Caldeirão - Fenais da Luz\")")] >[index=1] node { circuit_color: #320f54; }
+relation[power=circuit][name="Foros - Ribeirinha"               ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Foros - Ribeirinha\"       )")] >[index=1] node { circuit_color: #deb787; }
+relation[power=circuit][name="Foros - Calhetas"                 ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Foros - Calhetas\"         )")] >[index=1] node { circuit_color: #86cdeb; }
+relation[power=circuit][name="Foros - São Brás"                 ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Foros - São Brás\"         )")] >[index=1] node { circuit_color: #4700b8; }
+relation[power=circuit][name="Ponta Garça - São Brás"           ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Garça - São Brás\"   )")] >[index=1] node { circuit_color: #00feff; }
+relation[power=circuit][name="Ponta Garça - Vila Franca"        ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Garça - Vila Franca\")")] >[index=1] node { circuit_color: #ba54d3; }
+relation[power=circuit][name="Ponta Garça - Nordeste"           ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Garça - Nordeste\"   )")] >[index=1] node { circuit_color: #ff0000; }
+relation[power=circuit][name="Ponta Garça - Furnas"             ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Garça - Furnas\"     )")] >[index=1] node { circuit_color: #280099; }
+relation[power=circuit][name="Furnas - Povoação"                ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Furnas - Povoação\"        )")] >[index=1] node { circuit_color: #999899; }
+relation[power=circuit][name="Furnas 1"                         ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Furnas 1\"                 )")] >[index=1] node { circuit_color: #00494a; }
+relation[power=circuit][name="Aeroporto 31"                     ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Aeroporto 31\"             )")] >[index=1] node { circuit_color: #1043ff; }
+relation[power=circuit][name="Aeroporto 32"                     ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Aeroporto 32\"             )")] >[index=1] node { circuit_color: #d4d300; }
+relation[power=circuit][name="Sete Cidades"                     ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Sete Cidades\"             )")] >[index=1] node { circuit_color: #008000; }
+/** Cidade - Ponta Delgada **/
+relation[power=circuit][name="Ponta Delgada 1"                      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Delgada 1\"              )")] >[index=1] node { circuit_color: #696969; }
+relation[power=circuit][name="Ponta Delgada 2"                      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Delgada 2\"              )")] >[index=1] node { circuit_color: #00dbff; }
+relation[power=circuit][name="Ponta Delgada 3"                      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Delgada 3\"              )")] >[index=1] node { circuit_color: #b3b300; }
+relation[power=circuit][name="Ponta Delgada 4"                      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Delgada 4\"              )")] >[index=1] node { circuit_color: #000080; }
+relation[power=circuit][name="Ponta Delgada 5"                      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Delgada 5\"              )")] >[index=1] node { circuit_color: #00fe00; }
+relation[power=circuit][name="Ponta Delgada 6"                      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Delgada 6\"              )")] >[index=1] node { circuit_color: #6a59cd; }
+relation[power=circuit][name="Ponta Delgada 7"                      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Delgada 7\"              )")] >[index=1] node { circuit_color: #ff68b4; }
+relation[power=circuit][name="Ponta Delgada 8"                      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Delgada 8\"              )")] >[index=1] node { circuit_color: #dc2300; }
+relation[power=circuit][name="Ponta Delgada 9"                      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Delgada 9\"              )")] >[index=1] node { circuit_color: #1fb1aa; }
+relation[power=circuit][name="Ponta Delgada 10"                     ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Delgada 10\"             )")] >[index=1] node { circuit_color: #ffa500; }
+relation[power=circuit][name="Ponta Delgada 11"                     ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Delgada 11\"             )")] >[index=1] node { circuit_color: #cd853f; }
+relation[power=circuit][name="Ponta Delgada 12"                     ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Delgada 12\"             )")] >[index=1] node { circuit_color: #94006b; }
+relation[power=circuit][name="Ponta Delgada 13"                     ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ponta Delgada 13\"             )")] >[index=1] node { circuit_color: #8a2ae2; }
+
+relation[power=circuit][name="Aeroporto 1"                      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Aeroporto 1\"              )")] >[index=1] node { circuit_color: #b0c3de; }
+relation[power=circuit][name="Aeroporto 2"                      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Aeroporto 2\"              )")] >[index=1] node { circuit_color: #6494ed; }
+relation[power=circuit][name="Aeroporto 3"                      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Aeroporto 3\"              )")] >[index=1] node { circuit_color: #f4a360; }
+relation[power=circuit][name="Aeroporto 4"                      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Aeroporto 4\"              )")] >[index=1] node { circuit_color: #1faa0a; }
+relation[power=circuit][name="Aeroporto 5"                      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Aeroporto 5\"              )")] >[index=1] node { circuit_color: #006a6b; }
+relation[power=circuit][name="Aeroporto 31"                     ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Aeroporto 31\"             )")] >[index=1] node { circuit_color: #1043ff; }
+relation[power=circuit][name="Aeroporto 32"                     ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Aeroporto 32\"             )")] >[index=1] node { circuit_color: #d4d300; }
+
+relation[power=circuit][name="São Roque 1"                      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"São Roque 1\"              )")] >[index=1] node { circuit_color: #4c1800; }
+relation[power=circuit][name="São Roque 2"                      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"São Roque 2\"              )")] >[index=1] node { circuit_color: #daa51f; }
+relation[power=circuit][name="São Roque 3"                      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"São Roque 3\"              )")] >[index=1] node { circuit_color: #00beff; }
+relation[power=circuit][name="São Roque 4"                      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"São Roque 4\"              )")] >[index=1] node { circuit_color: #b22121; }
+/** Cidade - Ribeira Grande **/
+relation[power=circuit][name="Ribeira Grande 1"         ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ribeira Grande 1\"         )")] >[index=1] node { circuit_color: #d2b38c; }
+relation[power=circuit][name="Ribeira Grande 2"         ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ribeira Grande 2\"         )")] >[index=1] node { circuit_color: #000080; }
+relation[power=circuit][name="Ribeira Grande 3"         ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ribeira Grande 3\"         )")] >[index=1] node { circuit_color: #bf0000; }
+relation[power=circuit][name="Ribeira Grande 4"         ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Ribeira Grande 4\"         )")] >[index=1] node { circuit_color: #218a21; }
+/** Cidade - Lagoa **/
+relation[power=circuit][name="Lagoa 1"                  ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Lagoa 1\"                  )")] >[index=1] node { circuit_color: #00ae00; }
+relation[power=circuit][name="Lagoa 2"                  ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Lagoa 2\"                  )")] >[index=1] node { circuit_color: #ff0000; }
+relation[power=circuit][name="Lagoa 3"                  ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Lagoa 3\"                  )")] >[index=1] node { circuit_color: #0098ff; }
+relation[power=circuit][name="Lagoa 4"                  ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Lagoa 4\"                  )")] >[index=1] node { circuit_color: #af59bc; }
+/** Cidade - Vila Franca do Campo **/
+relation[power=circuit][name="Vila Franca 1"            ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Vila Franca 1\"            )")] >[index=1] node { circuit_color: #0000ff; }
+relation[power=circuit][name="Vila Franca 2"            ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Vila Franca 2\"            )")] >[index=1] node { circuit_color: #ff00ff; }
+relation[power=circuit][name="Vila Franca 3"            ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Vila Franca 3\"            )")] >[index=1] node { circuit_color: #d2681d; }
+
+/** Graciosa **/
+relation[power=circuit][name="Quitadouro - Guadalupe 1" ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Quitadouro - Guadalupe 1\" )")] >[index=1] node { circuit_color: #00beff; }
+relation[power=circuit][name="Quitadouro - Guadalupe 2" ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Quitadouro - Guadalupe 2\" )")] >[index=1] node { circuit_color: #ff0000; }
+relation[power=circuit][name="Quitadouro - Santa Cruz 1"] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Quitadouro - Santa Cruz 1\")")] >[index=1] node { circuit_color: #00fe00; }
+relation[power=circuit][name="Quitadouro - Santa Cruz 2"] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Quitadouro - Santa Cruz 2\")")] >[index=1] node { circuit_color: #ffa500; }
+relation[power=circuit][name="Quitadouro - Santa Cruz 3"] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Quitadouro - Santa Cruz 3\")")] >[index=1] node { circuit_color: #000080; }
+
+/* Terceira */
+relation[power=circuit][ref="SEPV-SEVB"                                   ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit ref=\"SEPV-SEVB\"                                   )")] >[index=1] node,
+relation[power=circuit][name="Praia da Vitória - Sistema de Armazenamento"] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Praia da Vitória - Sistema de Armazenamento\")")] >[index=1] node,
+relation[power=circuit][name="Praia da Vitória - Serra do Cume"           ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Praia da Vitória - Serra do Cume\"           )")] >[index=1] node,
+relation[power=circuit][name="Vinha Brava - Serra do Cume"                ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Vinha Brava - Serra do Cume\"                )")] >[index=1] node { circuit_color: #FF0000; }
+relation[power=circuit][ref="SEVB-SEAH"                                   ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit ref=\"SEVB-SEAH\"                                   )")] >[index=1] node { circuit_color: #00DCFF; }
+relation[power=circuit][ref="SEPV-SELJ"                                   ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit ref=\"SEPV-SELJ\"                                   )")] >[index=1] node { circuit_color: #7FFF00; }
+relation[power=circuit][ref="SELJ-SEQR"                                   ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit ref=\"SELJ-SEQR\"                                   )")] >[index=1] node { circuit_color: #0000FF; }
+relation[power=circuit][ref="CGPA-SEQR"                                   ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit ref=\"CGPA-SEQR\"                                   )")] >[index=1] node { circuit_color: #4700B8; }
+relation[power=circuit][ref="TERA-SEVB"                                   ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit ref=\"TERA-SEVB\"                                   )")] >[index=1] node { circuit_color: #DEB887; }
+relation[power=circuit][name="Vinha Brava 2"                              ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Vinha Brava 2\"                              )")] >[index=1] node { circuit_color: #FF8C00; }
+relation[power=circuit][name="Vinha Brava - Fontinhas"                    ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Vinha Brava - Fontinhas\"                    )")] >[index=1] node { circuit_color: #1E90FF; }
+relation[power=circuit][name="Vinha Brava - São Mateus"                   ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Vinha Brava - São Mateus\"                   )")] >[index=1] node { circuit_color: #00FFFF; }
+relation[power=circuit][name="Vinha Brava - Porto Judeu"                  ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Vinha Brava - Porto Judeu\"                  )")] >[index=1] node { circuit_color: #AAAAAA; }
+relation[power=circuit][name="Praia da Vitória 1"                         ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Praia da Vitória 1\"                         )")] >[index=1] node { circuit_color: #8B4513; }
+relation[power=circuit][name="Praia da Vitória 2"                         ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Praia da Vitória 2\"                         )")] >[index=1] node { circuit_color: #666666; }
+relation[power=circuit][name="Praia da Vitória - Porto Judeu"             ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Praia da Vitória - Porto Judeu\"             )")] >[index=1] node { circuit_color: #6A5ACD; }
+relation[power=circuit][name="Praia da Vitória - Vila Nova"               ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Praia da Vitória - Vila Nova\"               )")] >[index=1] node { circuit_color: #B0C4DE; }
+relation[power=circuit][name="Praia da Vitória - Fontinhas"               ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Praia da Vitória - Fontinhas\"               )")] >[index=1] node { circuit_color: #EE82EE; }
+relation[power=circuit][name="Lajes 3"                                    ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Lajes 3\"                                    )")] >[index=1] node { circuit_color: #F5DEB3; }
+relation[power=circuit][name="Quatro Ribeiras - Doze Ribeiras"            ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Quatro Ribeiras - Doze Ribeiras\"            )")] >[index=1] node { circuit_color: #FFD700; }
+relation[power=circuit][name="Quatro Ribeiras - Vila Nova"                ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Quatro Ribeiras - Vila Nova\"                )")] >[index=1] node { circuit_color: #F4A460; }
+relation[power=circuit][name="Vinha Brava - Doze Ribeiras"                ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Vinha Brava - Doze Ribeiras\"                )")] >[index=1] node { circuit_color: #2E8B57; }
+relation[power=circuit][name="Angra do Heroísmo 1"                        ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Angra do Heroísmo 1\"                        )")] >[index=1] node { circuit_color: #BF0000; }
+relation[power=circuit][name="Angra do Heroísmo 2"                        ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Angra do Heroísmo 2\"                        )")] >[index=1] node { circuit_color: #00FFFF; }
+relation[power=circuit][name="Angra do Heroísmo 3"                        ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Angra do Heroísmo 3\"                        )")] >[index=1] node { circuit_color: #9ACD32; }
+relation[power=circuit][name="Angra do Heroísmo 4"                        ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Angra do Heroísmo 4\"                        )")] >[index=1] node { circuit_color: #808080; }
+relation[power=circuit][name="Angra do Heroísmo 5"                        ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Angra do Heroísmo 5\"                        )")] >[index=1] node { circuit_color: #000080; }
+relation[power=circuit][name="Angra do Heroísmo 6"                        ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Angra do Heroísmo 6\"                        )")] >[index=1] node { circuit_color: #FFA500; }
+relation[power=circuit][name="Vinha Brava - Angra do Heroísmo 1"          ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Vinha Brava - Angra do Heroísmo 1\"          )")] >[index=1] node { circuit_color: #66FF00; }
+relation[power=circuit][name="Vinha Brava - Angra do Heroísmo 2"          ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Vinha Brava - Angra do Heroísmo 2\"          )")] >[index=1] node { circuit_color: #00DCFF; }
+relation[power=circuit][name="Vinha Brava 1"                              ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Vinha Brava 1\"                              )")] >[index=1] node { circuit_color: #4C1900; }
+relation[power=circuit][name="Vinha Brava 2"                              ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Vinha Brava 2\"                              )")] >[index=1] node { circuit_color: #FF8C00; }
+relation[power=circuit][name="Vinha Brava 3"                              ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Vinha Brava 3\"                              )")] >[index=1] node { circuit_color: #AFEEEE; }
+relation[power=circuit][name="Serra do Cume 4 (PESN)"                     ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Serra do Cume 4 (PESN)\"                     )")] >[index=1] node { circuit_color: #777777; }
+relation[power=circuit][name="Serra do Cume 3"                            ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Serra do Cume 3\"                            )")] >[index=1] node { circuit_color: #800000; }
+
+/** São Jorge **/
+relation[power=circuit][name="Caminho Novo - Urze"      ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Caminho Novo - Urze\"      )")] >[index=1] node { circuit_color: #00feff; }
+relation[power=circuit][name="Caminho Novo - São Pedro" ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Caminho Novo - São Pedro\" )")] >[index=1] node { circuit_color: #ff8b00; }
+relation[power=circuit][name="Caminho Novo - Rosais"    ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Caminho Novo - Rosais\"    )")] >[index=1] node { circuit_color: #0000ff; }
+relation[power=circuit][name="Caminho Novo - Beira"     ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Caminho Novo - Beira\"     )")] >[index=1] node { circuit_color: #008000; }
+relation[power=circuit][name="Caminho Novo - Relvinha 2"] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Caminho Novo - Relvinha 2\")")] >[index=1] node { circuit_color: #ff0000; }
+relation[power=circuit][name="Caminho Novo - Manadas"   ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Caminho Novo - Manadas\"   )")] >[index=1] node { circuit_color: #9acc31; }
+
+/** Pico **/
+relation[power=circuit][ref="SESR-SEMD"               ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit ref=\"SESR-SEMD\"               )")] >[index=1] node { circuit_color: #ff0000; }
+relation[power=circuit][ref="SESR-SELJ"               ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit ref=\"SESR-SELJ\"               )")] >[index=1] node { circuit_color: #1d8fff; }
+relation[power=circuit][name="São Roque - Piedade"    ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"São Roque - Piedade\"    )")] >[index=1] node { circuit_color: #3bb371; }
+relation[power=circuit][name="São Roque - Santa Luzia"] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"São Roque - Santa Luzia\")")] >[index=1] node { circuit_color: #dd9fdd; }
+relation[power=circuit][name="Lajes - Piedade"        ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Lajes - Piedade\"        )")] >[index=1] node { circuit_color: #ffa500; }
+relation[power=circuit][name="Lajes - São Mateus"     ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Lajes - São Mateus\"     )")] >[index=1] node { circuit_color: #8b4413; }
+relation[power=circuit][name="Lajes 1"                ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Lajes 1\"                )")] >[index=1] node { circuit_color: #acd7e6; }
+relation[power=circuit][name="Madalena - São Mateus"  ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Madalena - São Mateus\"  )")] >[index=1] node { circuit_color: #00feff; }
+relation[power=circuit][name="Madalena - Santa Luzia" ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Madalena - Santa Luzia\" )")] >[index=1] node { circuit_color: #808000; }
+relation[power=circuit][name="Madalena 1"             ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Madalena 1\"             )")] >[index=1] node { circuit_color: #ffd600; }
+relation[power=circuit][name="Madalena 2"             ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Madalena 2\"             )")] >[index=1] node { circuit_color: #0000ff; }
+
+/** Faial **/
+relation[power=circuit][name="Santa Bárbara - Cedros"        ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Santa Bárbara - Cedros\"        )")] >[index=1] node { circuit_color: #bf0000; }
+relation[power=circuit][name="Santa Bárbara - Covões"        ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Santa Bárbara - Covões\"        )")] >[index=1] node { circuit_color: #00fe00; }
+relation[power=circuit][name="Santa Bárbara - Feteira"       ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Santa Bárbara - Feteira\"       )")] >[index=1] node { circuit_color: #996533; }
+relation[power=circuit][name="Santa Bárbara - Castelo Branco"] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Santa Bárbara - Castelo Branco\")")] >[index=1] node { circuit_color: #00beff; }
+relation[power=circuit][name="Salão - Santa Bárbara"         ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Salão - Santa Bárbara\"         )")] >[index=1] node { circuit_color: #280099; }
+relation[power=circuit][name="Santa Bárbara 1"               ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Santa Bárbara 1\"               )")] >[index=1] node { circuit_color: #ff3200; }
+relation[power=circuit][name="Santa Bárbara 2"               ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Santa Bárbara 2\"               )")] >[index=1] node { circuit_color: #808080; }
+relation[power=circuit][name="Santa Bárbara 3"               ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Santa Bárbara 3\"               )")] >[index=1] node { circuit_color: #0000ff; }
+relation[power=circuit][name="Santa Bárbara 4"               ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Santa Bárbara 4\"               )")] >[index=1] node { circuit_color: #936fdb; }
+relation[power=circuit][name="Santa Bárbara 5"               ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Santa Bárbara 5\"               )")] >[index=1] node { circuit_color: #acfe2e; }
+
+/** Flores **/
+relation[power=circuit][name="Além Fazenda - Santa Cruz I" ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Além Fazenda - Santa Cruz I\" )")] >[index=1] node { circuit_color: #0000FF; }
+relation[power=circuit][name="Além Fazenda - Santa Cruz II"] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Além Fazenda - Santa Cruz II\")")] >[index=1] node { circuit_color: #FFC0CB; }
+relation[power=circuit][name="Lajes - Santa Cruz I"        ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Lajes - Santa Cruz I\"        )")] >[index=1] node { circuit_color: #FF00FF; }
+relation[power=circuit][name="Lajes - Santa Cruz II"       ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Lajes - Santa Cruz II\"       )")] >[index=1] node { circuit_color: #1E90FF; }
+relation[power=circuit][name="Lajes - Morro Alto"          ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Lajes - Morro Alto\"          )")] >[index=1] node { circuit_color: #996633; }
+relation[power=circuit][name="Santa Cruz I"                ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Santa Cruz I\"                )")] >[index=1] node { circuit_color: #008000; }
+relation[power=circuit][name="Santa Cruz II"               ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Santa Cruz II\"               )")] >[index=1] node { circuit_color: #FF0000; }
+relation[power=circuit][name="Santa Cruz - Ponta Delgada"  ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Santa Cruz - Ponta Delgada\"  )")] >[index=1] node { circuit_color: #FF8C00; }
+relation[power=circuit][name="Santa Cruz - PT 25"          ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Santa Cruz - PT 25\"          )")] >[index=1] node { circuit_color: #B0E0E6; }
+
+/** Corvo **/
+relation[power=circuit][name="Rego de Água - Cerrado das Vacas"] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Rego de Água - Cerrado das Vacas\")")] >[index=1] node { circuit_color: #20AA0B; }
+relation[power=circuit][name="Corvo 1"                         ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Corvo 1\"                         )")] >[index=1] node { circuit_color: #1E90FF; }
+relation[power=circuit][name="Corvo 2"                         ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Corvo 2\"                         )")] >[index=1] node { circuit_color: #FF0000; }
+
+/** Color lines **/
+relation[power=circuit] >[role!=substation] way[is_prop_set("circuit_color")] { color: prop("circuit_color"); }
+
+/** MV/LV substations **/
+area[power=substation][substation=minor_distribution][!disused] >[index=1] node|z12-16,
+area[power=substation][substation=switching][!disused] >[index=1] node|z12-16,
+node|z12-16[power=pole][transformer=distribution][!disused],
+node|z12-16[power=substation][substation=minor_distribution][!disused] {
+    symbol-shape: circle;
+    symbol-size: 12;
+    symbol-stroke-width: 1;
+    symbol-stroke-color: black;
+    symbol-fill-opacity: 0;
+}
+area[power=substation][substation=minor_distribution][ref] >[index=1] node|z13-16,
+area[power=substation][substation=switching][ref_name] >[index=1] node|z13-16,
+node|z13-16[power=pole][transformer=distribution][ref],
+node|z13-16[power=substation][substation=minor_distribution][ref]
+{
+    text-offset-x: 3;
+    text-offset-y: -3;
+    text-color: black;
+    font-size: 10;
+}
+node|z13-16[power=pole][transformer=distribution][ref], 
+node|z13-16[power=substation][substation=minor_distribution][ref]
+{
+    text: eval(tag("ref"));
+}
+area[power=substation][substation=minor_distribution][ref] >[index=1] node|z13-16 { text: eval(parent_tag("ref")); }
+area[power=substation][substation=switching][ref_name] >[index=1] node|z13-16 { text: eval(concat("PS ", upper(parent_tag("ref_name")))); }
+
+area[power=substation][substation=minor_distribution]["owner:type"=public] >[index=1] node|z12-16,
+node|z12-16[power=pole][transformer=distribution]["owner:type"=public],
+node|z12-16[power=substation][substation=minor_distribution]["owner:type"=public] {
+    symbol-shape: triangle;
+    symbol-size: 12;
+}
+area[power=substation][substation=minor_distribution]["owner:type"=private] >[index=1] node|z12-16,
+node|z12-16[power=pole][transformer=distribution]["owner:type"=private],
+node|z12-16[power=substation][substation=minor_distribution]["owner:type"=private] {
+    symbol-shape: square;
+    symbol-size: 10;
+}
+area[power=substation][substation=minor_distribution] >[index=1] node|z12-16[is_prop_set("circuit_color")],
+area[power=substation][substation=switching] >[index=1] node|z12-16[is_prop_set("circuit_color")],
+node|z12-16[power=pole][transformer=distribution][is_prop_set("circuit_color")],
+node|z12-16[power=substation][substation=minor_distribution][is_prop_set("circuit_color")] {
+    symbol-fill-color: prop("circuit_color");
+    symbol-fill-opacity: 1;
+}
+
+area[power=substation][substation=minor_distribution]:selected >[index=1] node|z12-16,
+area[power=substation][substation=minor_distribution] >[index=1] node|z12-16:selected,
+node|z12-16[power=pole][transformer=distribution]:selected,
+node|z12-16[power=substation][substation=minor_distribution]:selected {
+    symbol-fill-color: red;
+    symbol-fill-opacity: 1;
+    symbol-stroke-color: red;
+    symbol-stroke-opacity: 1;
+    symbol-stroke-width: 2;
+}
+
+/** Buildings **/
+area[building][power!=substation] {
+    fill-color: #202020;
+}
+
+/** MV substations **/
+area[power=substation][substation!=minor_distribution],
+area[power=plant] {
+    fill-color: #9C9D9D;
+}
+
+/** Power switch in a line (not in a substation) **/
+node|z13-16[power=pole][switch=mechanical][transformer!=distribution]["switch:ref_name"],
+node|z13-16[power=tower][switch=mechanical]["switch:ref_name"],
+node|z13-16[power=pole][switch=mechanical][transformer!=distribution]["location:transition"!=yes],
+node|z13-16[power=tower][switch=mechanical]
+{
+    symbol-shape: circle;
+    symbol-size: 10;
+    symbol-fill-color: black;
+    symbol-fill-opacity: 1;
+}
+node|z13-16[power=pole][switch=mechanical]["switch:ref_name"],
+node|z13-16[power=tower][switch=mechanical]["switch:ref_name"] {
+    text: eval(concat("SECC. ", upper(tag("switch:ref_name"))));
+    text-color: black;
+    font-size: 10;
+    text-offset-x: 5;
+    text-offset-y: -5;
+}
+
+/** Remotely-controllable power switch **/
+node|z13-16[power=pole][switch=mechanical][remotely_controllable=radio][transformer!=distribution] {
+    icon-image: "power_switch_remote.svg";
+    icon-width: 14;
+}
+way[power=minor_line] > node|z13-16[power=pole][switch=mechanical][remotely_controllable=radio][transformer!=distribution] {
+    icon-rotation: parent_way_angle();
+}
+node|z13-16[power=pole][switch=mechanical][remotely_controllable=radio]["switch:ref_name"] {
+    text: eval(concat("IAT ", upper(tag("switch:ref_name"))));
+    text-color: black;
+    font-size: 10;
+    text-offset-x: 5;
+    text-offset-y: -5;
+}
+
+/** Power plants and substations **/
+/** Circle and name of the power plant **/
+relation[site=wind_farm] >[index=1] node|z12-16[power=generator]["generator:source"=wind],
+area[power=substation][substation=distribution] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=hydro] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=waste] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=battery] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=geothermal] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=diesel] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=oil] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=solar] >[index=1] node|z13-16
+{
+    symbol-shape: circle;
+    symbol-fill-color: gray;
+    symbol-fill-opacity: 1;
+    symbol-stroke-color: black;
+    symbol-stroke-width: 1;
+}
+relation[site=wind_farm] >[index=1] node|z12-16[power=generator]["generator:source"=wind],
+area[power=substation][substation=distribution] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=hydro] >[index=1] node|z13-16,
+area[power=plant]["plant:source"=waste] >[index=1] node|z13-16,
+area[power=plant]["plant:source"=battery] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=geothermal] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=diesel] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=oil] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=solar] >[index=1] node|z13-16
+{
+    text: eval(parent_tag("name"));
+    text-color: black;
+    text-anchor-horizontal: center;
+    text-anchor-vertical: center;
+}
+/** Small power plants - name **/
+relation[site=wind_farm] >[index=1] node|z12-16[power=generator]["generator:source"=wind],
+area[power=plant]["plant:source"=hydro] >[index=1] node|z13-16,
+area[power=plant]["plant:source"=waste] >[index=1] node|z13-16,
+area[power=plant]["plant:source"=solar] >[index=1] node|z13-16
+{
+    symbol-size: 22;
+    text-offset-y: 20;
+    font-size: 14;
+}
+/** Substations and large power plants - name **/
+area[power=substation][substation=distribution] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=battery] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=geothermal] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=diesel] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=oil] >[index=1] node|z12-16
+{
+    symbol-size: 40;
+    text-offset-y: 30;
+    font-size: 14;
+}
+/** Wind farms **/
+relation[site=wind_farm] >[index=1] node|z12-16[power=generator]["generator:source"=wind]{
+    text: eval(replace(prop("text"), "Parque Eólico", "PE"));
+    text: eval(replace(prop("text"), "PE das", "PE"));
+    text: eval(replace(prop("text"), "PE da", "PE"));
+    text: eval(replace(prop("text"), "PE dos", "PE"));
+    text: eval(replace(prop("text"), "PE do", "PE"));
+    text: eval(replace(prop("text"), "PE de", "PE"));
+}
+/** Hydro power plants **/
+area[power=plant]["plant:source"=hydro] >[index=1] node|z13-16 {
+    text: eval(replace(prop("text"), "Central Hidrelétrica", "CH"));
+    text: eval(replace(prop("text"), "Central Hídrica", "CH"));
+    text: eval(replace(prop("text"), "CH das", "CH"));
+    text: eval(replace(prop("text"), "CH da", "CH"));
+    text: eval(replace(prop("text"), "CH dos", "CH"));
+    text: eval(replace(prop("text"), "CH do", "CH"));
+    text: eval(replace(prop("text"), "CH de", "CH"));
+}
+/** Waste power plants **/
+area[power=plant]["plant:source"=waste] >[index=1] node|z13-16 {
+    text: eval(replace(prop("text"), "Central de Valorização Energética", "CVE"));
+    text: eval(replace(prop("text"), "Resíduos Sólidos Urbanos", "RSU"));
+    text: eval(replace(prop("text"), "CVE de RSU", "CVE"));
+    text: eval(replace(prop("text"), "CVE das", "CVE"));
+    text: eval(replace(prop("text"), "CVE da", "CVE"));
+    text: eval(replace(prop("text"), "CVE dos", "CVE"));
+    text: eval(replace(prop("text"), "CVE do", "CVE"));
+    text: eval(replace(prop("text"), "CVE de", "CVE"));
+}
+/** Thermoelectric power plants **/
+area[power=plant]["plant:source"=diesel] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=oil] >[index=1] node|z12-16
+{
+    text: eval(replace(prop("text"), "Central Termoelétrica", "CT"));
+    text: eval(replace(prop("text"), "CT das", "CT"));
+    text: eval(replace(prop("text"), "CT da", "CT"));
+    text: eval(replace(prop("text"), "CT dos", "CT"));
+    text: eval(replace(prop("text"), "CT do", "CT"));
+    text: eval(replace(prop("text"), "CT de", "CT"));
+}
+/** Solar power plants **/
+area[power=plant]["plant:source"=solar] >[index=1] node|z13-16 {
+    text: eval(replace(prop("text"), "Central Fotovoltaica", "CF"));
+    text: eval(replace(prop("text"), "Central Solar", "CF"));
+    text: eval(replace(prop("text"), "CF das", "CF"));
+    text: eval(replace(prop("text"), "CF da", "CF"));
+    text: eval(replace(prop("text"), "CF dos", "CF"));
+    text: eval(replace(prop("text"), "CF do", "CF"));
+    text: eval(replace(prop("text"), "CF de", "CF"));
+}
+/** Acronym in the center of the symbol **/
+relation[site=wind_farm] >[index=1] node|z12-16[power=generator]["generator:source"=wind]::text,
+area[power=substation][substation=distribution] >[index=1] node|z12-16::text,
+area[power=plant]["plant:source"=hydro] >[index=1] node|z13-16::text,
+area[power=plant]["plant:source"=waste] >[index=1] node|z13-16::text,
+area[power=plant]["plant:source"=battery] >[index=1] node|z12-16::text,
+area[power=plant]["plant:source"=geothermal] >[index=1] node|z12-16::text,
+area[power=plant]["plant:source"=diesel] >[index=1] node|z12-16::text,
+area[power=plant]["plant:source"=oil] >[index=1] node|z12-16::text,
+area[power=plant]["plant:source"=solar] >[index=1] node|z13-16::text
+{
+    text-color: black;
+    text-anchor-horizontal: center;
+    text-anchor-vertical: center;
+    font-size: 17;
+}
+
+/** Text in the center of the symbols **/
+relation[site=wind_farm] >[index=1] node|z12-16[power=generator]["generator:source"=wind]::text { text: eval("PE"); }
+area[power=plant]["plant:source"=hydro] >[index=1] node|z13-16::text { text: eval("CH"); }
+area[power=plant]["plant:source"=waste] >[index=1] node|z13-16::text { text: eval("CVE"); font-size: 13; }
+area[power=substation][substation=distribution] >[index=1] node|z12-16::text { text: eval("S"); font-size: 40; }
+area[power=plant]["plant:source"=battery] >[index=1] node|z12-16::text { text: eval("SAE"); font-size: 20; }
+area[power=plant]["plant:source"=geothermal] >[index=1] node|z12-16::text { text: eval("CG"); font-size: 30; }
+area[power=plant]["plant:source"=solar] >[index=1] node|z13-16::text { text: eval("CF"); }
+area[power=plant]["plant:source"=diesel] >[index=1] node|z12-16::text,
+area[power=plant]["plant:source"=oil] >[index=1] node|z12-16::text
+{ text: eval("CT"); font-size: 30; }
+
+area[power=substation][substation=distribution] >[index=1] node|z12-16 {
+    text: eval(replace(prop("text"), "Subestação", "SE"));
+    text: eval(replace(prop("text"), "SE das", "SE"));
+    text: eval(replace(prop("text"), "SE da", "SE"));
+    text: eval(replace(prop("text"), "SE dos", "SE"));
+    text: eval(replace(prop("text"), "SE do", "SE"));
+    text: eval(replace(prop("text"), "SE de", "SE"));
+}
+
+area[power=plant]["plant:source"=battery] >[index=1] node|z12-16 {
+    text: eval("Sistema de Armazenamento de Energia");
+}
+
+area[power=plant]["plant:source"=geothermal] >[index=1] node|z12-16 {
+    text: eval(replace(prop("text"), "Central Geotérmica", "CG"));
+    text: eval(replace(prop("text"), "CG das", "CG"));
+    text: eval(replace(prop("text"), "CG da", "CG"));
+    text: eval(replace(prop("text"), "CG dos", "CG"));
+    text: eval(replace(prop("text"), "CG do", "CG"));
+    text: eval(replace(prop("text"), "CG de", "CG"));
+}
+
+/** z-order **/
+relation[site=wind_farm] >[index=1] node|z12-16[power=generator]["generator:source"=wind],
+relation[site=wind_farm] >[index=1] node|z12-16[power=generator]["generator:source"=wind]::text,
+area[power=plant]["plant:source"=hydro] >[index=1] node|z13-16,
+area[power=plant]["plant:source"=hydro] >[index=1] node|z13-16::text
+{ z-index: 10; }
+
+area[power=plant]["plant:source"=waste] >[index=1] node|z13-16,
+area[power=plant]["plant:source"=waste] >[index=1] node|z13-16::text,
+area[power=plant]["plant:source"=battery] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=battery] >[index=1] node|z12-16::text,
+area[power=plant]["plant:source"=geothermal] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=geothermal] >[index=1] node|z12-16::text,
+area[power=plant]["plant:source"=diesel] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=diesel] >[index=1] node|z12-16::text,
+area[power=plant]["plant:source"=oil] >[index=1] node|z12-16,
+area[power=plant]["plant:source"=oil] >[index=1] node|z12-16::text
+{z-index: 20; }
+
+area[power=substation][substation=distribution] >[index=1] node|z12-16,
+area[power=substation][substation=distribution] >[index=1] node|z12-16::text
+{ z-index: 30; }
+

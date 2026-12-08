@@ -1,6 +1,8 @@
-canvas {
-    fill-color: white;
-}
+/*
+This MapCSS style implements a style similar to a unifilar diagram of
+a substation. It uses standard IEC symbols for the representation of electrical
+components.
+*/
 
 /** Transformer **/
 node|z20-[power=transformer] {

@@ -1,11 +1,13 @@
 import base64
-import fileinput
 import mimetypes
 import re
 from pathlib import Path
 
+currentDirectory = None
 
-def replaceIconImage(match: re.Match[str], currentDirectory: Path) -> str:
+def replaceIconImage(match: re.Match[str]) -> str:
+    global currentDirectory
+
     imagePath = currentDirectory / match.group(1)
     mediaType, encoding = mimetypes.guess_type(str(imagePath))
     if encoding is not None:
@@ -15,14 +17,37 @@ def replaceIconImage(match: re.Match[str], currentDirectory: Path) -> str:
     imageContent = base64.b64encode(imagePath.read_bytes()).decode("ascii")
     return f'icon-image: "data:{mediaType};base64,{imageContent}"'
 
+def importFile(match: re.Match[str]) -> str:
+    global currentDirectory
 
-for line in fileinput.input():
-    currentDirectory = Path.cwd() if fileinput.isstdin() else Path(fileinput.filename()).resolve().parent
-    print(
-        re.sub(
-            r'icon-image:\s*"((?![a-zA-Z][a-zA-Z0-9+.-]*:)[^"\r\n]+)"',
-            lambda match: replaceIconImage(match, currentDirectory),
-            line,
-        ),
-        end="",
+    relativePath = match.group(1)
+    importPath = currentDirectory / relativePath
+    importContent = preprocess(importPath)
+    
+    return f"/* import {relativePath} */\n{importContent}\n/* endimport {relativePath} */"
+
+def preprocess(path: Path) -> str:
+    global currentDirectory
+    currentDirectory = path.resolve().parent
+    with open(path, "r", encoding="utf-8") as f:
+        content = f.read()
+    content = re.sub(
+        r'icon-image:\s*"((?![a-zA-Z][a-zA-Z0-9+.-]*:)[^"\r\n]+)"',
+        replaceIconImage,
+        content,
     )
+    content = re.sub(
+        r'@import\s+"((?![a-zA-Z][a-zA-Z0-9+.-]*:)[^"\r\n]+)";',
+        importFile,
+        content
+    )
+    return content
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) != 2:
+        print(f"Usage: {sys.argv[0]} <path to mapcss file>")
+        sys.exit(1)
+    path = Path(sys.argv[1])
+    content = preprocess(path)
+    print(content)
