@@ -1,0 +1,17 @@
+/*
+This MapCSS file is meant to be used with the JOSM extension "pdfimport"
+(https://wiki.openstreetmap.org/wiki/JOSM/Plugins/Pdf_Import).
+
+This style colours ways in .osm files created by pdfimport by using attributes
+PDF_lineColor and PDF_fillColor, so it aims to mimick the original PDF rendering.
+*/
+
+way[PDF_lineColor] {
+    width: 1.5px;
+    color:  eval(has_tag_key("PDF_lineColor")?tag("PDF_lineColor"):prop(color));
+}
+
+way[PDF_fillColor] {
+    fill-color:  eval(has_tag_key("PDF_fillColor")?tag("PDF_fillColor"):prop(fill-color));
+    fill-opacity: 0.75;
+}
