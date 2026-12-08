@@ -125,13 +125,20 @@ way[power=cable     ] >[index=-1] node|z20-[power=compensator][compensator=shunt
 
 /** Busbar **/
 way|z20-[power=line][line=busbar]{
-    width: 4;
-
     text: eval(replace(concat(tag("voltage") / 1000, " kV"), ".0 kV", " kV"));
     text-color: black;
     text-offset: 14;
     font-size: 14;
     font-weight: bold;
+}
+
+/** Power lines and cables **/
+
+way[power=line      ]::*,
+way[power=minor_line]::*,
+way[power=cable     ]::*
+{
+    color: black;
 }
 
 /** Switch **/

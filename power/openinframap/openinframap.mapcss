@@ -1,0 +1,298 @@
+
+
+@import "../power.mapcss";
+
+@define interpolate(x, xmin, xmax, ymin, ymax) (ymin + (ymax - ymin) * divided_by(x - xmin, xmax - xmin))
+
+/* Zoom */
+*|z1 { zoom:  1; }
+*|z2 { zoom:  2; }
+*|z3 { zoom:  3; }
+*|z4 { zoom:  4; }
+*|z5 { zoom:  5; }
+*|z6 { zoom:  6; }
+*|z7 { zoom:  7; }
+*|z8 { zoom:  8; }
+*|z9 { zoom:  9; }
+*|z10 { zoom: 10; }
+*|z11 { zoom: 11; }
+*|z12 { zoom: 12; }
+*|z13 { zoom: 13; }
+*|z14 { zoom: 14; }
+*|z15 { zoom: 15; }
+*|z16 { zoom: 16; }
+*|z17 { zoom: 17; }
+*|z18 { zoom: 18; }
+*|z19 { zoom: 19; }
+*|z20- { zoom: 20; }
+
+/* Water */
+canvas,
+area[natural=water]
+{
+    fill-color: #C0C8CE;
+}
+	
+canvas {
+	default-points: false;
+    default-lines: false;
+}
+
+area[natural=water]{
+	fill-opacity: 1;
+	z-index: -7
+}
+
+way|z13-[waterway]{
+	color: #C0C8CE;
+	width: 1;
+	z-index: -7
+}
+
+/* Land */
+area[boundary=land_area],
+area[place=island],
+area[place=islet]
+{
+	fill-color: #EFEEEBFF;
+	fill-opacity: 1;
+	fill-extent: none;
+	z-index: -10;
+}
+
+/* Borders */
+way[boundary=administrative][natural!=coastline][maritime!=yes]::core_boundary{
+	opacity: 1;
+	width: 3;
+	color: #E6CCCF;
+	dashes: 30,15;
+	z-index: -5
+}
+
+/* Substations */
+area|z14-[power=plant],
+area|z14-[power=substation]
+{
+	extent: none;
+	width: 1;
+	color: black;
+}
+
+area|z14-[power=plant],
+area|z14-["construction:power"=plant]
+{
+	fill-color: #6B5947;
+	fill-opacity: 0.2;
+}
+area|z14-["construction:power"=plant]{
+	fill-opacity: 0.05;
+}
+
+area|z14-[power=substation]{
+	fill-color: #D2CFCCFF;
+	fill-opacity: 0.3;
+}
+
+
+area|z14-[power=plant][location=underground],
+area|z14-[power=substation][location=underground]
+{
+	dashes: 9;
+}
+
+way[power=substation][voltage] {
+	t_voltages: eval(split(";",tag("voltage")));
+	t_voltage: eval(get(prop(t_voltages),0));
+}
+
+/* Power lines */
+way[power=minor_line],
+way[power=line],
+way[power=cable]
+{
+	set .power_line;
+}
+
+way[is_prop_set(power_line, "default")]::*{ opacity: 0; }
+way|z10-[is_prop_set(power_line, "default")]::* { opacity: 1; }
+way|z7-[is_prop_set(power_line, "default")][voltage>25000]::* { opacity: 1; }
+way|z0-[is_prop_set(power_line, "default")][voltage>132000]::* { opacity: 1; }
+
+/*
+way|z-12[is_prop_set(power_line, "default")][!voltage]::*
+{
+	opacity: 0;
+}
+
+way|z-9[is_prop_set(power_line, "default")][voltage<25000]::*
+{
+	opacity: 0;
+}
+
+way|z-6[is_prop_set(power_line, "default")][voltage<132000]::*
+{
+	opacity: 0;
+}
+*/
+
+/* Colors */
+
+way[power=line]::*, way["construction:power"=line]::*,
+way[power=minor_line]::*, way["construction:power"=minor_line]::*,
+way[power=cable]::*, way["construction:power"=cable]::*,
+way[power=substation]
+{
+    t_color: "#000000";
+	t_color: eval(prop("t_voltage") < 10000 ? "#7A7A85" : prop(t_color));
+    t_color: eval(prop("t_voltage") >= 10000 ? "#6E97B8" : prop(t_color));
+    t_color: eval(prop("t_voltage") >= 25000 ? "#55B555" : prop(t_color));
+    t_color: eval(prop("t_voltage") >= 52000 ? "#B59F10" : prop(t_color));
+    t_color: eval(prop("t_voltage") >= 132000 ? "#B55D00" : prop(t_color));
+    t_color: eval(prop("t_voltage") >= 220000 ? "#C73030" : prop(t_color));
+    t_color: eval(prop("t_voltage") >= 310000 ? "#B54EB2" : prop(t_color));
+    t_color: eval(prop("t_voltage") >= 550000 ? "#00C1CF" : prop(t_color));
+}
+
+way[power=line]::*, way["construction:power"=line]::*, 
+way[power=minor_line]::*, way["construction:power"=minor_line]::*, 
+way[power=cable]::*, way["construction:power"=cable]::*
+{
+    color: eval(prop("t_color"));
+
+	width: 1;
+	width: eval(prop("t_voltage") >= 25000 ? 2 : prop(width));
+}
+
+way|z14-[power=substation] {
+    fill-color: eval(prop(t_color));
+}
+
+/* Generators */
+node|z13-[power=generator] {
+	icon-image: "https://openinframap.org/icons/power_generator-bcd2b022.png";
+	icon-width: eval(interpolate(prop(zoom), 13, 17, 6, 22));
+}
+
+/* Wind turbines */
+node|z12-[power=generator]["generator:method"=wind_turbine] {
+	icon-image: "https://openinframap.org/icons/power_wind-d1bd40e7.png";
+	icon-width: eval(interpolate(prop(zoom), 12, 15, 10, 28));
+}
+
+/* Solar */
+/*
+node|z13-[power=generator]["generator:source"=solar]["generator:method"=photovoltaic] {
+	icon-image: "https://openinframap.org/icons/power_generator_solar-9ee6af76.png";
+}
+*/
+
+/* Tranformers */
+node|z16-[power=transformer] {
+	icon-image: "https://openinframap.org/icons/power_transformer-ddc58936.png";
+	icon-width: eval(interpolate(prop(zoom), 16, 19, 10, 22));
+}
+
+/* Power plants */
+area|z-13[power=plant],
+area|z-13[power=substation],
+area|z-13["construction:power"=plant],
+area|z-13["construction:power"=substation]{
+	opacity: 0;
+	fill-opacity: 0;
+}
+
+/* t_plant_output_w is the plant output, in watts. */
+*[power=plant]
+{
+	t_plant_output  : tag("plant:output:electricity");
+	t_plant_output_w: any(tag("plant:output:electricity"), "0 MW");
+	t_plant_name    : any(tag("name"), "");
+	t_plant_source  : tag("plant:source");
+}
+way[power=plant] >[index=1] node,
+relation["plant:source"=wind] >[index=1] node["generator:source"=wind]
+{
+	t_plant_output  : parent_tag("plant:output:electricity");
+	t_plant_output_w: any(parent_tag("plant:output:electricity"), "0 MW");
+	t_plant_name    : any(parent_tag("name"), "");
+	t_plant_source  : parent_tag("plant:source");
+}
+*[is_prop_set(t_plant_output_w)]
+{
+	t_plant_output_w: eval(
+		regexp_test(".* kW", prop("t_plant_output_w")) ?
+			(to_float(get(regexp_match("(.*) kW", prop("t_plant_output_w")), 1)) * 1000) :
+			prop("t_plant_output_w")
+	);
+	t_plant_output_w: eval(
+		regexp_test(".* MW", prop("t_plant_output_w")) ?
+			(to_float(get(regexp_match("(.*) MW", prop("t_plant_output_w")), 1)) * 1000000) :
+			prop("t_plant_output_w")
+	);
+	t_plant_output_w: eval(
+		regexp_test(".* GW", prop("t_plant_output_w")) ?
+			(to_float(get(regexp_match("(.*) GW", prop("t_plant_output_w")), 1)) * 1000000000) :
+			prop("t_plant_output_w")
+	);
+}
+*[is_prop_set(t_plant_source)]
+{
+	t_plant_source: eval(trim(get(split(";", prop(t_plant_source)), 0)));
+}
+
+node|z-13[power=plant], /* power plants that are nodes */
+way[power=plant] >[index=1] node|z-13, /* power plants that are ways */
+way[JOSM_search("child (type:relation type=multipolygon power=plant)")] >[index=1] node|z-13, /* power plants that are multipolygon relations; this is not working correctly because we can't get the plant output */
+relation["plant:source"=wind] >[index=1] node|z-13["generator:source"=wind] /* wind farms */
+{
+	set .all_power_plants;
+}
+
+node|z13-13.all_power_plants, /* < All plants visible at zoom 13 */
+node|z12-13.all_power_plants[prop(t_plant_output_w) >   1000000], /* Plants > 1 MW visible at zoom 12-13 */
+node|z11-13.all_power_plants[prop(t_plant_output_w) >  10000000], /* Plants > 10 MW visible at zoom 11-13 */
+node|z8-13.all_power_plants[ prop(t_plant_output_w) > 100000000], /* Plants > 100 MW visible at zoom 6-13 */
+node|z7-13.all_power_plants[ prop(t_plant_output_w) > 750000000]  /* Plants > 750 MW visible at zoom 6-13 */
+{
+	set .power_plants;
+}
+
+/*
+icon size varies with zoom, but it also varies with plant output:
+  - 0GW - multiplier x1
+  - 1GW - multiplier x1.5
+*/
+node[is_prop_set("power_plants", "default")] {
+	icon-width: eval(interpolate(prop(zoom), 10, 13, 15, 19) * interpolate(prop(t_plant_output_w), 0, 1000000000, 1, 1.5));
+}
+node|z8-13[is_prop_set("power_plants", "default")]
+{
+	text-color: black;
+	font-size: 11;
+	text-anchor-horizontal: center;
+    text-anchor-vertical: center;
+	text: eval(prop(t_plant_name));
+	text-offset-y: eval(-prop("icon-width", "default")/2-11);
+}
+node|z10-13[is_prop_set("power_plants", "default")]::output
+{
+	text-color: black;
+	font-size: 11;
+	text-anchor-horizontal: center;
+    text-anchor-vertical: center;
+	text: eval(prop("t_plant_output", "default") != "yes" ? prop("t_plant_output", "default") : "");
+	text-offset-y: eval(-prop("icon-width", "default")/2-24);
+}
+
+node.power_plants                              { icon-image: "https://openinframap.org/icons/power_plant-ff1701a2.png"; }
+node.power_plants[prop(t_plant_source)=hydro  ]{ icon-image: "https://openinframap.org/icons/power_plant_hydro-a1508190.png"; }
+node.power_plants[prop(t_plant_source)=biomass]{ icon-image: "https://openinframap.org/icons/power_plant_biomass-d4e2af54.png"; }
+node.power_plants[prop(t_plant_source)=waste  ]{ icon-image: "https://openinframap.org/icons/power_plant_waste-838b75f4.png"; }
+node.power_plants[prop(t_plant_source)=solar  ]{ icon-image: "https://openinframap.org/icons/power_plant_solar-3383b404.png"; }
+node.power_plants[prop(t_plant_source)=wind   ]{ icon-image: "https://openinframap.org/icons/power_plant_wind-445f648b.png"; }
+node.power_plants[prop(t_plant_source)=oil    ],
+node.power_plants[prop(t_plant_source)=gas    ],
+node.power_plants[prop(t_plant_source)=biogas ]{ icon-image: "https://openinframap.org/icons/power_plant_oilgas-97582a4a.png"; }
+node.power_plants[prop(t_plant_source)=coal   ]{ icon-image: "https://openinframap.org/icons/power_plant_coal-6d082fed.png"; }
+node.power_plants[prop(t_plant_source)=nuclear]{ icon-image: "https://openinframap.org/icons/power_plant_nuclear-4e493e97.png"; }
+node.power_plants[prop(t_plant_source)=battery]{ icon-image: "https://openinframap.org/icons/power_plant_battery-0fa06a20.png"; }

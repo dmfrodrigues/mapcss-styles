@@ -1,0 +1,142 @@
+setting::pixels_between_circuits {
+	type: double;
+	label: tr("Set the number of pixels between circuits");
+	default: 6;
+}
+
+way[power=cable]::*, way["construction:power"=cable]::* {
+    width: 1;
+    dashes: 9,9;
+}
+way[power=minor_line]::*, way["construction:power"=minor_line]::* {
+    width: 1;
+}
+way[power=line]::*, way["construction:power"=line]::* {
+    width: 2;
+}
+
+way["construction:power"=cable]::*, way["construction:power"=minor_line]::*, way["construction:power"=line]::*,
+way[power=cable][disused=yes]::*, way[power=minor_line][disused=yes]::*, way[power=line][disused=yes]::* {
+	opacity: 0.5;
+}
+
+way[power=line][circuits], way["construction:power"=line][circuits],
+way[power=minor_line][circuits], way["construction:power"=minor_line][circuits],
+way[power=cable][circuits], way["construction:power"=cable][circuits] {
+	opacity: 0.0;
+}
+
+way[power=line]::*, way["construction:power"=line]::*,
+way[power=minor_line]::*, way["construction:power"=minor_line]::*,
+way[power=cable]::*, way["construction:power"=cable]::* {
+	t_voltages: eval(split(";",tag("voltage")));
+}
+
+way[power=line][circuits]::*, way[power=minor_line][circuits]::*, way[power=cable][circuits]::*,
+way["construction:power"=line][circuits]::*, way["construction:power"=minor_line][circuits]::*, way["construction:power"=cable][circuits]::* {
+	t_offset: eval((tag("circuits")-1)*setting(pixels_between_circuits)*0.5);
+}
+
+way[power=line]::circuit1, way[construction:power=line]::circuit1,
+way[power=minor_line]::circuit1, way["construction:power"=minor_line]::circuit1,
+way[power=cable]::circuit1, way["construction:power"=cable]::circuit1 {
+	offset: eval(prop(t_offset,"default")-setting(pixels_between_circuits)*0); t_voltage: eval(get(prop(t_voltages),0));
+}
+way[power=line][circuits>=2]::circuit2, way["construction:power"=line][circuits>=2]::circuit2,
+way[power=minor_line][circuits>=2]::circuit2, way["construction:power"=minor_line][circuits>=2]::circuit2,
+way[power=cable][circuits>=2]::circuit2, way["construction:power"=cable][circuits>=2]::circuit2 {
+	offset: eval(prop(t_offset,"default")-setting(pixels_between_circuits)*1); t_voltage: eval(get(prop(t_voltages),1));
+}
+way[power=line][circuits>=3]::circuit3, way["construction:power"=line][circuits>=3]::circuit3,
+way[power=minor_line][circuits>=3]::circuit3, way["construction:power"=minor_line][circuits>=3]::circuit3,
+way[power=cable][circuits>=3]::circuit3, way["construction:power"=cable][circuits>=3]::circuit3 {
+	offset: eval(prop(t_offset,"default")-setting(pixels_between_circuits)*2); t_voltage: eval(get(prop(t_voltages),2));
+}
+way[power=line][circuits>=4]::circuit4, way["construction:power"=line][circuits>=4]::circuit4,
+way[power=minor_line][circuits>=4]::circuit4, way["construction:power"=minor_line][circuits>=4]::circuit4,
+way[power=cable][circuits>=4]::circuit4, way["construction:power"=cable][circuits>=4]::circuit4 {
+	offset: eval(prop(t_offset,"default")-setting(pixels_between_circuits)*3); t_voltage: eval(get(prop(t_voltages),3));
+}
+way[power=line][circuits>=5]::circuit5, way["construction:power"=line][circuits>=5]::circuit5,
+way[power=minor_line][circuits>=5]::circuit5, way["construction:power"=minor_line][circuits>=5]::circuit5,
+way[power=cable][circuits>=5]::circuit5, way["construction:power"=cable][circuits>=5]::circuit5 {
+	offset: eval(prop(t_offset,"default")-setting(pixels_between_circuits)*4); t_voltage: eval(get(prop(t_voltages),4));
+}
+way[power=line][circuits>=6]::circuit6, way["construction:power"=line][circuits>=6]::circuit6,
+way[power=minor_line][circuits>=6]::circuit6, way["construction:power"=minor_line][circuits>=6]::circuit6,
+way[power=cable][circuits>=6]::circuit6, way["construction:power"=cable][circuits>=6]::circuit6 {
+	offset: eval(prop(t_offset,"default")-setting(pixels_between_circuits)*5); t_voltage: eval(get(prop(t_voltages),5));
+}
+way[power=line][circuits>=7]::circuit7, way["construction:power"=line][circuits>=7]::circuit7,
+way[power=minor_line][circuits>=7]::circuit7, way["construction:power"=minor_line][circuits>=7]::circuit7,
+way[power=cable][circuits>=7]::circuit7, way["construction:power"=cable][circuits>=7]::circuit7 {
+	offset: eval(prop(t_offset,"default")-setting(pixels_between_circuits)*6); t_voltage: eval(get(prop(t_voltages),6));
+}
+way[power=line][circuits>=8]::circuit8, way["construction:power"=line][circuits>=8]::circuit8,
+way[power=minor_line][circuits>=8]::circuit8, way["construction:power"=minor_line][circuits>=8]::circuit8,
+way[power=cable][circuits>=8]::circuit8, way["construction:power"=cable][circuits>=8]::circuit8 {
+	offset: eval(prop(t_offset,"default")-setting(pixels_between_circuits)*7); t_voltage: eval(get(prop(t_voltages),7));
+}
+way[power=line][circuits>=9]::circuit9, way["construction:power"=line][circuits>=9]::circuit9,
+way[power=minor_line][circuits>=9]::circuit9, way["construction:power"=minor_line][circuits>=9]::circuit9,
+way[power=cable][circuits>=9]::circuit9, way["construction:power"=cable][circuits>=9]::circuit9 {
+	offset: eval(prop(t_offset,"default")-setting(pixels_between_circuits)*8); t_voltage: eval(get(prop(t_voltages),8));
+}
+
+way[power=line][circuits]::*, way["construction:power"=line][circuits]::*,
+way[power=minor_line][circuits]::*, way["construction:power"=minor_line][circuits]::*,
+way[power=cable][circuits]::*, way["construction:power"=cable][circuits]::* {
+	t_voltage: eval(length(prop(t_voltages))==1 ? tag(voltage) : prop(t_voltage));
+}
+
+way[power=line], way["construction:power"=line],
+way[power=minor_line], way["construction:power"=minor_line],
+way[power=cable], way["construction:power"=cable] {
+	text-position: line;
+
+	text: eval(has_tag_key("voltage")?concat(tag("voltage"), " V"):prop(text));
+}
+
+way[power=line][circuits>1], way["construction:power"=line][circuits>1],
+way[power=minor_line][circuits>1], way["construction:power"=minor_line][circuits>1],
+way[power=cable][circuits>1], way["construction:power"=cable][circuits>1] {
+	text: eval(has_tag_key("circuits")?concat("#",tag("circuits"),", ",prop("text")):prop(text));
+}
+
+way[power=line], way["construction:power"=line],
+way[power=minor_line], way["construction:power"=minor_line],
+way[power=cable], way["construction:power"=cable] {
+	text: eval(has_tag_key("ref")?concat(tag("ref"), " ",tag("name")," (",prop(text),")"):prop(text));
+}
+
+relation[power=line_section] > way[power=line],
+relation[power=line_section] > way[power=cable] {
+    text: concat(parent_tag("ref"), " ",parent_tag("name")," (",prop(text),")");
+}
+
+way[power=minor_line], way["construction:power"=minor_line] {
+	font-size: 10;
+}
+
+way[power=line], way["construction:power"=line],
+way[power=cable], way["construction:power"=cable] {
+	font-weight: bold;
+	font-size: 16;
+}
+
+way|z-16[power=line], way|z-16["construction:power"=line],
+way|z-16[power=cable], way|z-16["construction:power"=cable]{
+	font-size: 10;	
+}
+
+way|z-16[power=minor_line], way|z-16["construction:power"=minor_line]{
+	text: "";
+}
+
+way|z-14[power=line], way|z-14["construction:power"=line],
+way|z-14[power=cable], way|z-14["construction:power"=cable]{
+	text: "";
+}
+
+
+

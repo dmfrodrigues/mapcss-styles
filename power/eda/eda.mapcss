@@ -1,7 +1,7 @@
 /*
 This MapCSS style is inspired in the style used in document "Caracterização das
-redes de transporte e distribuição de energia elétrica" (CARE) by Electricidade dos
-Açores (EDA), the power utility company that operates in the Azores region.
+redes de transporte e distribuição de energia elétrica" (CARE) by Electricidade
+dos Açores (EDA), the power utility company that operates in the Azores region.
 
 This style combines two different views:
 - In a close-up view, it shows the unifilar diagrams of substations, implemented
@@ -16,6 +16,7 @@ CARE documents, which can be summarized as:
     on their sides. 
 */
 
+@import "../power.mapcss";
 @import "../unifilar/unifilar.mapcss";
 
 canvas {
@@ -34,18 +35,6 @@ relation[boundary=administrative] >[role=outer] way {
 
 relation[boundary=administrative] >[role=outer] way::core_boundary {
     opacity: 0;
-}
-
-way[power=line],
-way["construction:power"=line],
-way[power=minor_line],
-way["construction:power"=minor_line],
-way[power=cable],
-way["construction:power"=cable]
-{
-    fill-extend: 15;
-    color: black;
-    width: 2;
 }
 
 way|z20-[power=line],
@@ -254,7 +243,9 @@ relation[power=circuit][name="Corvo 1"                         ] > *, way[power=
 relation[power=circuit][name="Corvo 2"                         ] > *, way[power=substation]:closed[JOSM_search("child (type:relation power=circuit name=\"Corvo 2\"                         )")] >[index=1] node { circuit_color: #FF0000; }
 
 /** Color lines **/
-relation[power=circuit] >[role!=substation] way[is_prop_set("circuit_color")] { color: prop("circuit_color"); }
+relation[power=circuit] >[role!=substation] way[is_prop_set("circuit_color", "default")]::* {
+    color: prop("circuit_color", "default");
+}
 
 /** MV/LV substations **/
 area[power=substation][substation=minor_distribution][!disused] >[index=1] node|z12-16,
