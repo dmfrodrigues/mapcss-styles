@@ -5,35 +5,35 @@ canvas {
 /** Transformer **/
 node|z20-[power=transformer] {
     icon-image: "transformer.svg";
-    icon-width: 80;
+    icon-width: 60;
 }
 
-node|z20-[power=transformer]["windings:primary:configuration"]::transformer_winding_primary { icon-width: prop("icon-width", "default"); }
-node|z20-[power=transformer]["windings:secondary:configuration"]::transformer_winding_secondary { icon-width: prop("icon-width", "default"); }
-node|z20-[power=transformer]["windings:primary:neutral:grounding"]::transformer_winding_primary_ground { icon-width: prop("icon-width", "default"); }
+node|z20-[power=transformer]["windings:primary:configuration"      ]::transformer_winding_primary          { icon-width: prop("icon-width", "default"); }
+node|z20-[power=transformer]["windings:secondary:configuration"    ]::transformer_winding_secondary        { icon-width: prop("icon-width", "default"); }
+node|z20-[power=transformer]["windings:primary:neutral:grounding"  ]::transformer_winding_primary_ground   { icon-width: prop("icon-width", "default"); }
 node|z20-[power=transformer]["windings:secondary:neutral:grounding"]::transformer_winding_secondary_ground { icon-width: prop("icon-width", "default"); }
 
-node|z20-[power=transformer]["windings:primary:configuration"=delta]::transformer_winding_primary { icon-image: "transformer_winding_delta.svg"; }
+node|z20-[power=transformer]["windings:primary:configuration"  =delta]::transformer_winding_primary   { icon-image: "transformer_winding_delta.svg"; }
 node|z20-[power=transformer]["windings:secondary:configuration"=delta]::transformer_winding_secondary { icon-image: "transformer_winding_delta.svg"; }
-node|z20-[power=transformer]["windings:primary:configuration"=star]::transformer_winding_primary { icon-image: "transformer_winding_star.svg"; }
-node|z20-[power=transformer]["windings:secondary:configuration"=star]::transformer_winding_secondary { icon-image: "transformer_winding_star.svg"; }
+node|z20-[power=transformer]["windings:primary:configuration"  =star ]::transformer_winding_primary   { icon-image: "transformer_winding_star.svg"; }
+node|z20-[power=transformer]["windings:secondary:configuration"=star ]::transformer_winding_secondary { icon-image: "transformer_winding_star.svg"; }
 
-node|z20-[power=transformer]["windings:primary:neutral:grounding"=solid]::transformer_winding_primary_ground { icon-image: "transformer_winding_ground_solid.svg"; }
-node|z20-[power=transformer]["windings:secondary:neutral:grounding"=solid]::transformer_winding_secondary_ground { icon-image: "transformer_winding_ground_solid.svg"; }
-node|z20-[power=transformer]["windings:primary:neutral:grounding"=resistive]::transformer_winding_primary_ground { icon-image: "transformer_winding_ground_resistive.svg"; }
+node|z20-[power=transformer]["windings:primary:neutral:grounding"  =solid    ]::transformer_winding_primary_ground   { icon-image: "transformer_winding_ground_solid.svg"; }
+node|z20-[power=transformer]["windings:secondary:neutral:grounding"=solid    ]::transformer_winding_secondary_ground { icon-image: "transformer_winding_ground_solid.svg"; }
+node|z20-[power=transformer]["windings:primary:neutral:grounding"  =resistive]::transformer_winding_primary_ground   { icon-image: "transformer_winding_ground_resistive.svg"; }
 node|z20-[power=transformer]["windings:secondary:neutral:grounding"=resistive]::transformer_winding_secondary_ground { icon-image: "transformer_winding_ground_resistive.svg"; }
 
 /* Use one matching way per voltage, with both directions oriented toward the primary side. */
-way[power=cable][voltage] >[index=1][parent_tag("voltage") == tag("voltage:primary")] node[power=transformer]["voltage:primary"],
-way[power=line][voltage] >[index=1][parent_tag("voltage") == tag("voltage:primary")] node[power=transformer]["voltage:primary"],
+way[power=cable][voltage] >[index= 1][parent_tag("voltage") == tag("voltage:primary")] node[power=transformer]["voltage:primary"],
+way[power=line ][voltage] >[index= 1][parent_tag("voltage") == tag("voltage:primary")] node[power=transformer]["voltage:primary"],
 way[power=cable][voltage] >[index=-1][parent_tag("voltage") == tag("voltage:primary")] node[power=transformer]["voltage:primary"],
-way[power=line][voltage] >[index=-1][parent_tag("voltage") == tag("voltage:primary")] node[power=transformer]["voltage:primary"] {
+way[power=line ][voltage] >[index=-1][parent_tag("voltage") == tag("voltage:primary")] node[power=transformer]["voltage:primary"] {
     transformer-primary-angle: mod(mod(parent_way_angle() + cond(index() == 1, 0, 180deg), 360deg) + 360deg, 360deg);
 }
-way[power=cable][voltage] >[index=1][parent_tag("voltage") == tag("voltage:secondary")] node[power=transformer]["voltage:secondary"],
-way[power=line][voltage] >[index=1][parent_tag("voltage") == tag("voltage:secondary")] node[power=transformer]["voltage:secondary"],
+way[power=cable][voltage] >[index= 1][parent_tag("voltage") == tag("voltage:secondary")] node[power=transformer]["voltage:secondary"],
+way[power=line ][voltage] >[index= 1][parent_tag("voltage") == tag("voltage:secondary")] node[power=transformer]["voltage:secondary"],
 way[power=cable][voltage] >[index=-1][parent_tag("voltage") == tag("voltage:secondary")] node[power=transformer]["voltage:secondary"],
-way[power=line][voltage] >[index=-1][parent_tag("voltage") == tag("voltage:secondary")] node[power=transformer]["voltage:secondary"] {
+way[power=line ][voltage] >[index=-1][parent_tag("voltage") == tag("voltage:secondary")] node[power=transformer]["voltage:secondary"] {
     transformer-secondary-angle: mod(mod(parent_way_angle() + cond(index() == 1, 180deg, 0), 360deg) + 360deg, 360deg);
 }
 
@@ -55,14 +55,14 @@ node|z20-[power=transformer][is_prop_set("transformer-primary-angle")][is_prop_s
 }
 
 node|z20-[power=transformer] { icon-rotation: prop("transformer-angle", "default"); }
-node|z20-[power=transformer]["windings:primary:configuration"]::transformer_winding_primary { icon-rotation: prop("transformer-angle", "default"); }
-node|z20-[power=transformer]["windings:primary:neutral:grounding"]::transformer_winding_primary_ground { icon-rotation: prop("transformer-angle", "default"); }
-node|z20-[power=transformer]["windings:secondary:configuration"]::transformer_winding_secondary { icon-rotation: prop("transformer-angle", "default") + 180deg; }
+node|z20-[power=transformer]["windings:primary:configuration"      ]::transformer_winding_primary          { icon-rotation: prop("transformer-angle", "default"); }
+node|z20-[power=transformer]["windings:primary:neutral:grounding"  ]::transformer_winding_primary_ground   { icon-rotation: prop("transformer-angle", "default"); }
+node|z20-[power=transformer]["windings:secondary:configuration"    ]::transformer_winding_secondary        { icon-rotation: prop("transformer-angle", "default") + 180deg; }
 node|z20-[power=transformer]["windings:secondary:neutral:grounding"]::transformer_winding_secondary_ground { icon-rotation: prop("transformer-angle", "default") + 180deg; }
 
 node|z20-[power=transformer]::transformer_ref {
     font-size: 11;
-    text-offset-x: 25;
+    text-offset-x: 20;
     text-color: black;
     text-anchor-horizontal: right;
     text-anchor-vertical: center;
@@ -72,7 +72,7 @@ node|z20-[power=transformer]::transformer_ref {
 }
 node|z20-[power=transformer][rating]::transformer_rating {
     font-size: 11;
-    text-offset-x: 25;
+    text-offset-x: 20;
     text-color: black;
     text-anchor-horizontal: right;
     text-anchor-vertical: center;
@@ -109,15 +109,15 @@ node|z20-[power=compensator][compensator=shunt_capacitor][rating]::capacitor_rat
 
 node|z20-[power=compensator][compensator=shunt_capacitor]::shunt_capacitor {
     icon-image: "shunt_capacitor.svg";
-    icon-width: 50;
+    icon-width: 37.5;
 }
 
-way[power=line] >[index=1] node|z20-[power=compensator][compensator=shunt_capacitor]::shunt_capacitor,
-way[power=line] >[index=-1] node|z20-[power=compensator][compensator=shunt_capacitor]::shunt_capacitor,
-way[power=minor_line] >[index=1] node|z20-[power=compensator][compensator=shunt_capacitor]::shunt_capacitor,
+way[power=line      ] >[index= 1] node|z20-[power=compensator][compensator=shunt_capacitor]::shunt_capacitor,
+way[power=line      ] >[index=-1] node|z20-[power=compensator][compensator=shunt_capacitor]::shunt_capacitor,
+way[power=minor_line] >[index= 1] node|z20-[power=compensator][compensator=shunt_capacitor]::shunt_capacitor,
 way[power=minor_line] >[index=-1] node|z20-[power=compensator][compensator=shunt_capacitor]::shunt_capacitor,
-way[power=cable] >[index=1] node|z20-[power=compensator][compensator=shunt_capacitor]::shunt_capacitor,
-way[power=cable] >[index=-1] node|z20-[power=compensator][compensator=shunt_capacitor]::shunt_capacitor {
+way[power=cable     ] >[index= 1] node|z20-[power=compensator][compensator=shunt_capacitor]::shunt_capacitor,
+way[power=cable     ] >[index=-1] node|z20-[power=compensator][compensator=shunt_capacitor]::shunt_capacitor {
     icon-rotation: parent_way_angle();
 }
 
@@ -135,7 +135,7 @@ way|z20-[power=line][line=busbar]{
 /** Switch **/
 node|z20-[power=switch] {
     icon-image: "power_switch.svg";
-    icon-width: 27;
+    icon-width: 20.25;
 }
 
 way[power=line] > node|z20-[power=switch],
@@ -146,7 +146,7 @@ way[power=cable] > node|z20-[power=switch] {
 /** Generator **/
 node|z20-[power=generator] {
     icon-image: "generator.svg";
-    icon-width: 27;
+    icon-width: 20.25;
     text: "";
 }
 node|z20-[power=generator]::generator_ref {
