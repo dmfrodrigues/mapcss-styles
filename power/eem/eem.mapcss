@@ -1,0 +1,13 @@
+{% include "../power.mapcss" %}
+
+way[power=line]::*, way["construction:power"=line]::*,
+way[power=minor_line]::*, way["construction:power"=minor_line]::*,
+way[power=cable]::*, way["construction:power"=cable]::* {
+    color: #ffffff; /* white */
+
+    color: eval(prop("t_voltage") > 0 ? "#000000" : prop(color)); /* black */
+    color: eval(prop("t_voltage") >= 1000 ? "#FF00FF" : prop(color)); /* magenta */
+    color: eval(prop("t_voltage") >= 30000 ? "#ff0000" : prop(color)); /* ref */
+    color: eval(prop("t_voltage") >= 60000 ? "#0000ff" : prop(color)); /* blue */
+    color: eval(prop("t_voltage") > 60000 ? "#00ffff" : prop(color)); /* cyan */
+}

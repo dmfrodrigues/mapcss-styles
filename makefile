@@ -16,6 +16,7 @@ all: \
 	power/unifilar/unifilar.josm.mapcss \
 	power/edp/edp.josm.mapcss \
 	power/eda/eda.josm.mapcss \
+	power/eem/eem.josm.mapcss \
 	power/openinframap/openinframap.josm.mapcss
 
 watch:
@@ -44,8 +45,17 @@ power/eda/eda.josm.mapcss: \
 	preprocess.py
 	$(PYTHON) preprocess.py "$<" > "$@"
 
+power/eem/eem.josm.mapcss: \
+	power/eem/eem.mapcss \
+	power/power.mapcss \
+	power/busbar.mapcss \
+	$(POWER_COMMON) \
+	preprocess.py
+	$(PYTHON) preprocess.py "$<" > "$@"
+
 power/openinframap/openinframap.josm.mapcss: \
 	power/openinframap/openinframap.mapcss \
 	$(POWER_COMMON) \
 	preprocess.py
 	$(PYTHON) preprocess.py "$<" > "$@"
+
