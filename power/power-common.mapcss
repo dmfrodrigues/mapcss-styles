@@ -1,0 +1,8 @@
+way["construction:power"=cable]::*, way["construction:power"=minor_line]::*, way["construction:power"=line]::*,
+way[power=cable][disused=yes]::*, way[power=minor_line][disused=yes]::*, way[power=line][disused=yes]::* {
+	opacity: 0.5;
+}
+
+way[power=cable]::*, way["construction:power"=cable]::* {
+    dashes: 9,9;
+}

@@ -1,0 +1,44 @@
+/*
+This is a helper file that expands a power line way into multiple parallel
+circuits, each with their voltage value.
+*/
+
+setting::pixels_between_circuits {
+	type: double;
+	label: tr("Set the number of pixels between circuits");
+	default: 6;
+}
+
+way[power=line], way["construction:power"=line],
+way[power=minor_line], way["construction:power"=minor_line],
+way[power=cable][circuits], way["construction:power"=cable] {
+    set .power_line;
+}
+
+way.power_line { opacity: 0.0; }
+
+way.power_line { t_circuits: eval(has_tag_key("circuits") ? tag("circuits") : 1); }
+
+way.power_line[voltage] {
+	t_voltages: eval(split(";",tag("voltage")));
+	t_offset: eval((prop("t_circuits")-1)*setting(pixels_between_circuits)*0.5);
+}
+way.power_line[count(prop("t_voltages"))=1]{
+    t_voltage: eval(get(prop("t_voltages", "default"),0));
+}
+
+way[is_prop_set("power_line", "default")][prop("t_circuits", "default")>=1]::circuit1 { t_circuit_index: 1; }
+way[is_prop_set("power_line", "default")][prop("t_circuits", "default")>=2]::circuit2 { t_circuit_index: 2; }
+way[is_prop_set("power_line", "default")][prop("t_circuits", "default")>=3]::circuit3 { t_circuit_index: 3; }
+way[is_prop_set("power_line", "default")][prop("t_circuits", "default")>=4]::circuit4 { t_circuit_index: 4; }
+way[is_prop_set("power_line", "default")][prop("t_circuits", "default")>=5]::circuit5 { t_circuit_index: 5; }
+way[is_prop_set("power_line", "default")][prop("t_circuits", "default")>=6]::circuit6 { t_circuit_index: 6; }
+way[is_prop_set("power_line", "default")][prop("t_circuits", "default")>=7]::circuit7 { t_circuit_index: 7; }
+way[is_prop_set("power_line", "default")][prop("t_circuits", "default")>=8]::circuit8 { t_circuit_index: 8; }
+way[is_prop_set("power_line", "default")][prop("t_circuits", "default")>=9]::circuit9 { t_circuit_index: 9; }
+
+way[is_prop_set("power_line", "default")]::* {
+	offset: eval(prop(t_offset,"default")-setting(pixels_between_circuits)*(prop("t_circuit_index")-1));
+	t_voltage: eval(any(get(prop(t_voltages, "default"),(prop("t_circuit_index")-1)), prop("t_voltage", "default")));
+}
+

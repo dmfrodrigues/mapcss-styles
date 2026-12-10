@@ -1,6 +1,8 @@
 
+@import "../power-common.mapcss";
+@import "../circuits.mapcss";
 
-@import "../power.mapcss";
+/* import "../power.mapcss"; */
 
 @define interpolate(x, xmin, xmax, ymin, ymax) (ymin + (ymax - ymin) * divided_by(x - xmin, xmax - xmin))
 
@@ -106,34 +108,17 @@ way[power=substation][voltage] {
 }
 
 /* Power lines */
-way[power=minor_line],
-way[power=line],
-way[power=cable]
-{
-	set .power_line;
-}
 
-way[is_prop_set(power_line, "default")]::*{ opacity: 0; }
-way|z10-[is_prop_set(power_line, "default")]::* { opacity: 1; }
-way|z7-[is_prop_set(power_line, "default")][voltage>25000]::* { opacity: 1; }
-way|z0-[is_prop_set(power_line, "default")][voltage>132000]::* { opacity: 1; }
 
-/*
-way|z-12[is_prop_set(power_line, "default")][!voltage]::*
-{
-	opacity: 0;
-}
+way|z10-[is_prop_set(power_line, "default")]::*
+{ width: 1; }
 
-way|z-9[is_prop_set(power_line, "default")][voltage<25000]::*
-{
-	opacity: 0;
-}
 
-way|z-6[is_prop_set(power_line, "default")][voltage<132000]::*
-{
-	opacity: 0;
-}
-*/
+way|z7-[is_prop_set(power_line, "default")]::* { width: eval(prop(t_voltage)>25000 ? 2 : prop(width)); }
+way|z0-[is_prop_set(power_line, "default")]::* { width: eval(prop(t_voltage)>132000 ? 2 : prop(width)); }
+
+way|z7-9[is_prop_set(power_line, "default")]::* { width: eval(prop(t_voltage)>25000 ? 1 : prop(width)); }
+way|z0-9[is_prop_set(power_line, "default")]::* { width: eval(prop(t_voltage)>132000 ? 1 : prop(width)); }
 
 /* Colors */
 
@@ -158,9 +143,6 @@ way[power=minor_line]::*, way["construction:power"=minor_line]::*,
 way[power=cable]::*, way["construction:power"=cable]::*
 {
     color: eval(prop("t_color"));
-
-	width: 1;
-	width: eval(prop("t_voltage") >= 25000 ? 2 : prop(width));
 }
 
 way|z14-[power=substation] {
