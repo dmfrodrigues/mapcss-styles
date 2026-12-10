@@ -1,6 +1,5 @@
-{% include "../../common/zoom.mapcss" %}
-
 {% include "../power-common.mapcss" %}
+{% set zoom_dashes = 9 %}
 {% include "../circuits.mapcss" %}
 
 {% macro interpolate(x, xmin, xmax, ymin, ymax) -%}
