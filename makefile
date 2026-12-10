@@ -21,14 +21,30 @@ all: \
 watch:
 	find . \( -name .git -o -name .venv -o -name __pycache__ \) -prune -o -type f ! -name '*.josm.mapcss' ! -name '*.josm.mapcss.*' -print | entr -n make -B all
 
-power/unifilar/unifilar.josm.mapcss: $(UNIFILAR) preprocess.py
+power/unifilar/unifilar.josm.mapcss: \
+	$(UNIFILAR) \
+	preprocess.py
 	$(PYTHON) preprocess.py "$<" > "$@"
 
-power/edp/edp.josm.mapcss: power/edp/edp.mapcss power/power.mapcss $(POWER_COMMON) preprocess.py
+power/edp/edp.josm.mapcss: \
+	power/edp/edp.mapcss \
+	power/power.mapcss \
+	$(POWER_COMMON) \
+	preprocess.py
 	$(PYTHON) preprocess.py "$<" > "$@"
 
-power/eda/eda.josm.mapcss: power/eda/eda.mapcss power/eda/power_switch_remote.svg power/power.mapcss $(POWER_COMMON) $(UNIFILAR) preprocess.py
+power/eda/eda.josm.mapcss: \
+	power/eda/eda.mapcss \
+	power/eda/power_switch_remote.svg \
+	power/power.mapcss \
+	$(POWER_COMMON) \
+	$(UNIFILAR) \
+	preprocess.py
 	$(PYTHON) preprocess.py "$<" > "$@"
 
-power/openinframap/openinframap.josm.mapcss: power/openinframap/openinframap.mapcss $(POWER_COMMON) preprocess.py
+power/openinframap/openinframap.josm.mapcss: \
+	power/openinframap/openinframap.mapcss \
+	common/zoom.mapcss \
+	$(POWER_COMMON) \
+	preprocess.py
 	$(PYTHON) preprocess.py "$<" > "$@"
