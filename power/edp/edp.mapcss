@@ -5,6 +5,13 @@ operates in mainland Portugal.
 
 This style doesn't provide much additional functionality, it mostly just sets
 circuit colors based on voltage, using the same color scheme as the E-REDES doc.
+
+It also isn't a close replica of the E-REDES style, it just borrows the color
+scheme for circuits based on voltage. But it is my favorite color schema to
+map the power grid in Portugal, and it is also the style I typically use to
+render the power grid in Portugal in my maps.
+
+This style is meant to be used together with the default JOSM style.
 */
 
 {% include "../power.mapcss" %}

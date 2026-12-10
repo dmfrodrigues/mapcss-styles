@@ -1,4 +1,40 @@
-{% include "../power-common.mapcss" %}
+{% raw -%}
+/*
+This MapCSS style mimicks OpenInfraMap.
+
+If you want to get all the data for an appropriate rendering, use this overpass
+query:
+
+(
+    nwr({{bbox}})[power];
+    nwr({{bbox}})["planned:power"];
+    nwr({{bbox}})["construction:power"];
+    nwr({{bbox}})["disused:power"];
+    nwr({{bbox}})[route=power];
+    relation({{bbox}})[type=power];
+    nwr({{bbox}})[utility=power];
+
+    wr({{bbox}})[natural=water];
+);
+(._;>>;);
+out meta;
+
+relation({{bbox}})[boundary=land_area]->.land_areas;
+relation({{bbox}})[admin_level=2]->.countries;
+way(r.countries:outer)[maritime!=yes]->.country_borders;
+(
+  .land_areas; .land_areas >>;
+  .countries; .country_borders; .country_borders >;
+);
+out meta;
+
+This style is meant to be used standalone (disable the default JOSM style).
+
+*/
+{% endraw %}
+
+{% include "../common.mapcss" %}
+
 {% set zoom_dashes = 9 %}
 {% include "../circuits.mapcss" %}
 

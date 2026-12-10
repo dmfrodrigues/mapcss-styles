@@ -1,4 +1,12 @@
-{% include "power-common.mapcss" %}
+/*
+This is the main style I use to map power infrastructure in JOSM.
+It has to be supplemented with a voltage-to-color mapping for greater
+effectiveness (see power/edp/edp.mapcss).
+*/
+
+{% include "common.mapcss" %}
+{% include "circuits.mapcss" %}
+{% include "busbar.mapcss" %}
 
 way[power=cable]::*, way["construction:power"=cable]::*,
 way[power=minor_line]::*, way["construction:power"=minor_line]::*
@@ -9,8 +17,6 @@ way[power=line]::*, way["construction:power"=line]::*
 {
     width: 2;
 }
-
-{% include "circuits.mapcss" %}
 
 way[power=line], way["construction:power"=line],
 way[power=minor_line], way["construction:power"=minor_line],
@@ -60,6 +66,3 @@ way|z-14[power=line], way|z-14["construction:power"=line],
 way|z-14[power=cable], way|z-14["construction:power"=cable]{
 	text: "";
 }
-
-
-

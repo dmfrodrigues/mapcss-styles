@@ -3,7 +3,8 @@ This file defines zoom levels for map elements, since there is no function in
 JOSM that gets the current zoom level.
 */
 
-{% for zoom in range(0, 20) -%}
+{% set MAX_ZOOM = 60 -%}
+{% for zoom in range(0, MAX_ZOOM) -%}
 *|z{{ zoom }} { zoom: {{ zoom }}; }
 {% endfor -%}
-*|z20- { zoom: 20; }
+*|z{{ MAX_ZOOM }}- { zoom: {{ MAX_ZOOM }}; }

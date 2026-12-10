@@ -1,0 +1,32 @@
+/*
+This file defines the styling for busbars in the power infrastructure mapping style.
+*/
+
+setting::pixel_per_metre_at_z20 {
+	type: double;
+	label: tr("Set the number of pixels per meter at zoom level20 (z20)");
+	default: 12;
+}
+
+{% from "../common/zoom.mapcss" import MAX_ZOOM %}
+{% for zoom in range(16, MAX_ZOOM + 1) -%}
+*|z{{ zoom }}{% if loop.last %}-{% endif %}::* { pixel_per_metre: eval(setting("pixel_per_metre_at_z20") * {{ 2 ** (zoom - 20) }}); }
+{% endfor %}
+
+way[power=line][line=busbar][cables=3][voltage]::* { t_voltage: tag("voltage"); }
+
+way[power=line][line=busbar][cables=3] { opacity: 0.0; }
+
+way[power=line][line=busbar][cables=3][voltage>=60000]::*{ width: 2; }
+way[power=line][line=busbar][cables=3][voltage>=150000]::*{ width: 2; }
+way[power=line][line=busbar][cables=3][voltage>=220000]::*{ width: 2; }
+way[power=line][line=busbar][cables=3][voltage>=400000]::*{ width: 2; }
+
+way[power=line][line=busbar][cables=3][voltage>=60000]::* { t_width_cables: 2.3; }
+way[power=line][line=busbar][cables=3][voltage>=150000]::* { t_width_cables: 4.7; }
+way[power=line][line=busbar][cables=3][voltage>=220000]::* { t_width_cables: 5; }
+way[power=line][line=busbar][cables=3][voltage>=400000]::* { t_width_cables: 8.3; }
+
+way[power=line][line=busbar][cables=3]::cable1 { offset: eval(-0.5*prop(t_width_cables,"default")*prop(pixel_per_metre,"default")); }
+way[power=line][line=busbar][cables=3]::cable2 { offset:  0; }
+way[power=line][line=busbar][cables=3]::cable3 { offset: eval(0.5*prop(t_width_cables,"default")*prop(pixel_per_metre,"default")); }

@@ -1,6 +1,6 @@
 PYTHON=python3
 
-POWER_COMMON = power/power-common.mapcss power/circuits.mapcss common/zoom.mapcss
+POWER_COMMON = power/common.mapcss power/circuits.mapcss common/zoom.mapcss
 UNIFILAR = \
 	power/unifilar/unifilar.mapcss \
 	power/unifilar/transformer.svg \
@@ -29,6 +29,7 @@ power/unifilar/unifilar.josm.mapcss: \
 power/edp/edp.josm.mapcss: \
 	power/edp/edp.mapcss \
 	power/power.mapcss \
+	power/busbar.mapcss \
 	$(POWER_COMMON) \
 	preprocess.py
 	$(PYTHON) preprocess.py "$<" > "$@"
@@ -37,6 +38,7 @@ power/eda/eda.josm.mapcss: \
 	power/eda/eda.mapcss \
 	power/eda/power_switch_remote.svg \
 	power/power.mapcss \
+	power/busbar.mapcss \
 	$(POWER_COMMON) \
 	$(UNIFILAR) \
 	preprocess.py

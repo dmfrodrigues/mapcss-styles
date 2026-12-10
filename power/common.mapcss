@@ -1,3 +1,7 @@
+/*
+Common improvements for power line rendering
+*/
+
 way["construction:power"=cable]::*, way["construction:power"=minor_line]::*, way["construction:power"=line]::*,
 way[power=cable][disused=yes]::*, way[power=minor_line][disused=yes]::*, way[power=line][disused=yes]::* {
 	opacity: 0.5;
