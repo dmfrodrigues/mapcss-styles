@@ -1,4 +1,4 @@
-@import "power-common.mapcss";
+{% include "power-common.mapcss" %}
 
 way[power=cable]::*, way["construction:power"=cable]::*,
 way[power=minor_line]::*, way["construction:power"=minor_line]::*
@@ -10,7 +10,7 @@ way[power=line]::*, way["construction:power"=line]::*
     width: 2;
 }
 
-@import "circuits.mapcss";
+{% include "circuits.mapcss" %}
 
 way[power=line], way["construction:power"=line],
 way[power=minor_line], way["construction:power"=minor_line],

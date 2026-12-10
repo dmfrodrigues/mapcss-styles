@@ -6,7 +6,7 @@ components.
 
 /** Transformer **/
 node|z20-[power=transformer] {
-    icon-image: "transformer.svg";
+    icon-image: "{{ 'transformer.svg' | data_uri }}";
     icon-width: 60;
 }
 
@@ -15,15 +15,15 @@ node|z20-[power=transformer]["windings:secondary:configuration"    ]::transforme
 node|z20-[power=transformer]["windings:primary:neutral:grounding"  ]::transformer_winding_primary_ground   { icon-width: prop("icon-width", "default"); }
 node|z20-[power=transformer]["windings:secondary:neutral:grounding"]::transformer_winding_secondary_ground { icon-width: prop("icon-width", "default"); }
 
-node|z20-[power=transformer]["windings:primary:configuration"  =delta]::transformer_winding_primary   { icon-image: "transformer_winding_delta.svg"; }
-node|z20-[power=transformer]["windings:secondary:configuration"=delta]::transformer_winding_secondary { icon-image: "transformer_winding_delta.svg"; }
-node|z20-[power=transformer]["windings:primary:configuration"  =star ]::transformer_winding_primary   { icon-image: "transformer_winding_star.svg"; }
-node|z20-[power=transformer]["windings:secondary:configuration"=star ]::transformer_winding_secondary { icon-image: "transformer_winding_star.svg"; }
+node|z20-[power=transformer]["windings:primary:configuration"  =delta]::transformer_winding_primary   { icon-image: "{{ 'transformer_winding_delta.svg' | data_uri }}"; }
+node|z20-[power=transformer]["windings:secondary:configuration"=delta]::transformer_winding_secondary { icon-image: "{{ 'transformer_winding_delta.svg' | data_uri }}"; }
+node|z20-[power=transformer]["windings:primary:configuration"  =star ]::transformer_winding_primary   { icon-image: "{{ 'transformer_winding_star.svg' | data_uri }}"; }
+node|z20-[power=transformer]["windings:secondary:configuration"=star ]::transformer_winding_secondary { icon-image: "{{ 'transformer_winding_star.svg' | data_uri }}"; }
 
-node|z20-[power=transformer]["windings:primary:neutral:grounding"  =solid    ]::transformer_winding_primary_ground   { icon-image: "transformer_winding_ground_solid.svg"; }
-node|z20-[power=transformer]["windings:secondary:neutral:grounding"=solid    ]::transformer_winding_secondary_ground { icon-image: "transformer_winding_ground_solid.svg"; }
-node|z20-[power=transformer]["windings:primary:neutral:grounding"  =resistive]::transformer_winding_primary_ground   { icon-image: "transformer_winding_ground_resistive.svg"; }
-node|z20-[power=transformer]["windings:secondary:neutral:grounding"=resistive]::transformer_winding_secondary_ground { icon-image: "transformer_winding_ground_resistive.svg"; }
+node|z20-[power=transformer]["windings:primary:neutral:grounding"  =solid    ]::transformer_winding_primary_ground   { icon-image: "{{ 'transformer_winding_ground_solid.svg' | data_uri }}"; }
+node|z20-[power=transformer]["windings:secondary:neutral:grounding"=solid    ]::transformer_winding_secondary_ground { icon-image: "{{ 'transformer_winding_ground_solid.svg' | data_uri }}"; }
+node|z20-[power=transformer]["windings:primary:neutral:grounding"  =resistive]::transformer_winding_primary_ground   { icon-image: "{{ 'transformer_winding_ground_resistive.svg' | data_uri }}"; }
+node|z20-[power=transformer]["windings:secondary:neutral:grounding"=resistive]::transformer_winding_secondary_ground { icon-image: "{{ 'transformer_winding_ground_resistive.svg' | data_uri }}"; }
 
 /* Use one matching way per voltage, with both directions oriented toward the primary side. */
 way[power=cable][voltage] >[index= 1][parent_tag("voltage") == tag("voltage:primary")] node[power=transformer]["voltage:primary"],
@@ -110,7 +110,7 @@ node|z20-[power=compensator][compensator=shunt_capacitor][rating]::capacitor_rat
 }
 
 node|z20-[power=compensator][compensator=shunt_capacitor]::shunt_capacitor {
-    icon-image: "shunt_capacitor.svg";
+    icon-image: "{{ 'shunt_capacitor.svg' | data_uri }}";
     icon-width: 37.5;
 }
 
@@ -143,7 +143,7 @@ way[power=cable     ]::*
 
 /** Switch **/
 node|z20-[power=switch] {
-    icon-image: "power_switch.svg";
+    icon-image: "{{ 'power_switch.svg' | data_uri }}";
     icon-width: 20.25;
 }
 
@@ -154,7 +154,7 @@ way[power=cable] > node|z20-[power=switch] {
 
 /** Generator **/
 node|z20-[power=generator] {
-    icon-image: "generator.svg";
+    icon-image: "{{ 'generator.svg' | data_uri }}";
     icon-width: 20.25;
     text: "";
 }

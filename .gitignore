@@ -1,1 +1,3 @@
 *.josm.mapcss
+.venv
+__pycache__

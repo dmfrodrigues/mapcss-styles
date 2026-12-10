@@ -1,0 +1,26 @@
+/*
+This MapCSS style aims to mimick the style of the document "Caracterização das
+Redes de Distribuição MT e AT" by E-REDES, the power utility company that
+operates in mainland Portugal.
+
+This style doesn't provide much additional functionality, it mostly just sets
+circuit colors based on voltage, using the same color scheme as the E-REDES doc.
+*/
+
+{% include "../power.mapcss" %}
+
+way[power=line]::*, way["construction:power"=line]::*,
+way[power=minor_line]::*, way["construction:power"=minor_line]::*,
+way[power=cable]::*, way["construction:power"=cable]::* {
+    color: #ffffff; /* white */
+
+    color: eval(prop("t_voltage") > 0 ? "#ff00ff" : prop(color)); /* magenta */
+    color: eval(prop("t_voltage") >= 10000 ? "#00ffff" : prop(color)); /* cyan */
+    color: eval(prop("t_voltage") >= 15000 ? "#00ff00" : prop(color)); /* green */
+    color: eval(prop("t_voltage") >= 30000 ? "#ff0000" : prop(color)); /* red */
+    color: eval(prop("t_voltage") >= 60000 ? "#ffff00" : prop(color)); /* yellow */
+    color: eval(prop("t_voltage") >= 130000 ? "#8080ff" : prop(color)); /* light blue */
+    color: eval(prop("t_voltage") >= 150000 ? "#0000ff" : prop(color)); /* blue */
+    color: eval(prop("t_voltage") >= 220000 ? "#800080" : prop(color)); /* purple */
+    color: eval(prop("t_voltage") >= 400000 ? "#ff80ff" : prop(color)); /* pink */
+}
