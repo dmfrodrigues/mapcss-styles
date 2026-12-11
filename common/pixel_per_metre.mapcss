@@ -1,0 +1,10 @@
+setting::pixel_per_metre_at_z20 {
+	type: double;
+	label: tr("Set the number of pixels per meter at zoom level20 (z20)");
+	default: 12;
+}
+
+{% from "zoom.mapcss" import MAX_ZOOM %}
+{% for zoom in range(16, MAX_ZOOM + 1) -%}
+*|z{{ zoom }}{% if loop.last %}-{% endif %}::* { pixel_per_metre: eval(setting("pixel_per_metre_at_z20") * {{ 2 ** (zoom - 20) }}); }
+{% endfor %}

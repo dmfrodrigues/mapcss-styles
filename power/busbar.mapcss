@@ -2,16 +2,7 @@
 This file defines the styling for busbars in the power infrastructure mapping style.
 */
 
-setting::pixel_per_metre_at_z20 {
-	type: double;
-	label: tr("Set the number of pixels per meter at zoom level20 (z20)");
-	default: 12;
-}
-
-{% from "../common/zoom.mapcss" import MAX_ZOOM %}
-{% for zoom in range(16, MAX_ZOOM + 1) -%}
-*|z{{ zoom }}{% if loop.last %}-{% endif %}::* { pixel_per_metre: eval(setting("pixel_per_metre_at_z20") * {{ 2 ** (zoom - 20) }}); }
-{% endfor %}
+{% include "../common/pixel_per_metre.mapcss" %}
 
 way[power=line][line=busbar][cables=3][voltage]::* { t_voltage: tag("voltage"); }
 

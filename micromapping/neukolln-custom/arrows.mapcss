@@ -1,0 +1,381 @@
+{% include "../../common/pixel_per_metre.mapcss" %}
+
+/* # Arrows and roadmarks */
+/* ## Constants */
+{% set f_arrow_leftthrough = "mapstyle/symbols/traffic_signs/arrows/forward/left;through.svg" %}
+{% set f_arrow_left = "mapstyle/symbols/traffic_signs/arrows/forward/left.svg" %}
+{% set f_arrow_mergetoleft = "mapstyle/symbols/traffic_signs/arrows/forward/merge_to_left.svg" %}
+{% set f_arrow_mergetoright = "mapstyle/symbols/traffic_signs/arrows/forward/merge_to_right.svg" %}
+{% set f_arrow_right = "mapstyle/symbols/traffic_signs/arrows/forward/right.svg" %}
+{% set f_arrow_through = "mapstyle/symbols/traffic_signs/arrows/forward/through.svg" %}
+{% set f_arrow_throughright = "mapstyle/symbols/traffic_signs/arrows/forward/through;right.svg" %}
+
+{% set b_arrow_leftthrough = "mapstyle/symbols/traffic_signs/arrows/backward/left;through.svg" %}
+{% set b_arrow_left = "mapstyle/symbols/traffic_signs/arrows/backward/left.svg" %}
+{% set b_arrow_mergetoleft = "mapstyle/symbols/traffic_signs/arrows/backward/merge_to_left.svg" %}
+{% set b_arrow_mergetoright = "mapstyle/symbols/traffic_signs/arrows/backward/merge_to_right.svg" %}
+{% set b_arrow_right = "mapstyle/symbols/traffic_signs/arrows/backward/right.svg" %}
+{% set b_arrow_through = "mapstyle/symbols/traffic_signs/arrows/backward/through.svg" %}
+{% set b_arrow_throughright = "mapstyle/symbols/traffic_signs/arrows/backward/through;right.svg" %}
+
+{% set roadmarking_bus = "mapstyle/symbols/traffic_signs/road_marking/bus.svg" %}
+
+{% set arrow_spacing = '5.5*prop(pixel_per_metre, "default")' %}
+{% set roadmark_width = '5.5*prop(pixel_per_metre, "default")' %}
+
+/* ## One-way */
+/* ### Initialization */
+
+*[lanes][width]::*{
+	lane_width: eval(tag(width)/tag(lanes))
+}
+
+*[oneway=yes][lanes]::*,
+*[junction=roundabout][lanes]::*{
+	lanes_forward: eval(tag(lanes));
+}
+*[oneway!=yes]["lanes:forward"]::*{
+	lanes_forward: eval(tag("lanes:forward"));
+}
+*["lanes:backward"]::*{
+	lanes_bacward: eval(tag("lanes:backward"));
+}
+
+*["turn"]::*{
+	turn_lanes_forward_list: eval(split("|",tag("turn")));
+}
+*["turn:lanes"]::*{
+	turn_lanes_forward_list: eval(split("|",tag("turn:lanes")));
+}
+*["turn:lanes:forward"]::*{
+	turn_lanes_forward_list: eval(split("|",tag("turn:lanes:forward")));
+}
+*["turn:lanes:backward"]::*{
+	turn_lanes_bacward_list: eval(split("|",tag("turn:lanes:backward")));
+}
+
+*["bus"]::*{ bus_lanes_list: eval(split("|",tag("bus"))); }
+*["bus:lanes"]::*{ bus_lanes_list: eval(split("|",tag("bus:lanes"))); }
+*["psv"]::*{ bus_lanes_list: eval(split("|",tag("psv"))); }
+*["psv:lanes"]::*{ bus_lanes_list: eval(split("|",tag("psv:lanes"))); }
+
+/* ### Lines & roadmarks */
+
+way[highway][lane_markings=yes][prop(lanes_forward, default)>=1]::fLine0 {	modifier: true;	color: white;	width: eval(0.18*prop(pixel_per_metre)); }
+way[highway][lane_markings=yes][prop(lanes_forward, default)>=2]::fLine1 {	modifier: true;	color: white;	width: eval(0.18*prop(pixel_per_metre));	dashes: eval(1.8*prop(pixel_per_metre)); }
+way[highway][lane_markings=yes][prop(lanes_forward, default)>=3]::fLine2 {	modifier: true;	color: white;	width: eval(0.18*prop(pixel_per_metre));	dashes: eval(1.8*prop(pixel_per_metre)); }
+way[highway][lane_markings=yes][prop(lanes_forward, default)>=4]::fLine3 {	modifier: true;	color: white;	width: eval(0.18*prop(pixel_per_metre));	dashes: eval(1.8*prop(pixel_per_metre)); }
+way[highway][lane_markings=yes][prop(lanes_forward, default)>=5]::fLine4 {	modifier: true;	color: white;	width: eval(0.18*prop(pixel_per_metre));	dashes: eval(1.8*prop(pixel_per_metre)); }
+way[highway][lane_markings=yes][prop(lanes_forward, default)>=1]::fLineZ {	modifier: true;	color: white;	width: eval(0.18*prop(pixel_per_metre)); }
+
+way[highway][lane_markings=yes][prop(lanes_bacward, default)>=2]::bLine1 {	modifier: true;	color: white;	width: eval(0.18*prop(pixel_per_metre));	dashes: eval(1.8*prop(pixel_per_metre)); }
+way[highway][lane_markings=yes][prop(lanes_bacward, default)>=3]::bLine2 {	modifier: true;	color: white;	width: eval(0.18*prop(pixel_per_metre));	dashes: eval(1.8*prop(pixel_per_metre)); }
+way[highway][lane_markings=yes][prop(lanes_bacward, default)>=4]::bLine3 {	modifier: true;	color: white;	width: eval(0.18*prop(pixel_per_metre));	dashes: eval(1.8*prop(pixel_per_metre)); }
+way[highway][lane_markings=yes][prop(lanes_bacward, default)>=5]::bLine4 {	modifier: true;	color: white;	width: eval(0.18*prop(pixel_per_metre));	dashes: eval(1.8*prop(pixel_per_metre)); }
+
+way[highway][lane_markings=yes][prop(lanes_forward, default)>=1]::fLine0 { t_offset: prop(lanes_bacward, default); }
+way[highway][lane_markings=yes][prop(lanes_forward, default)>=2]::fLine1 { t_offset: -1; }
+way[highway][lane_markings=yes][prop(lanes_forward, default)>=3]::fLine2 { t_offset: -2; }
+way[highway][lane_markings=yes][prop(lanes_forward, default)>=4]::fLine3 { t_offset: -3; }
+way[highway][lane_markings=yes][prop(lanes_forward, default)>=5]::fLine4 { t_offset: -4; }
+way[highway][lane_markings=yes][prop(lanes_forward, default)>=1]::fLineZ { t_offset: -prop(lanes_forward, default); }
+
+way[highway][lane_markings=yes][prop(lanes_bacward, default)>=2]::bLine1 { t_offset: 1; }
+way[highway][lane_markings=yes][prop(lanes_bacward, default)>=3]::bLine2 { t_offset: 2; }
+way[highway][lane_markings=yes][prop(lanes_bacward, default)>=4]::bLine3 { t_offset: 3; }
+way[highway][lane_markings=yes][prop(lanes_bacward, default)>=5]::bLine4 { t_offset: 4; }
+
+way[highway][prop(lanes_forward, default)>=1]::fRoadmark0 { t_offset: -0.5; }
+way[highway][prop(lanes_forward, default)>=2]::fRoadmark1 { t_offset: -1.5; }
+way[highway][prop(lanes_forward, default)>=3]::fRoadmark2 { t_offset: -2.5; }
+way[highway][prop(lanes_forward, default)>=4]::fRoadmark3 { t_offset: -3.5; }
+way[highway][prop(lanes_forward, default)>=5]::fRoadmark4 { t_offset: -4.5; }
+
+way[highway][prop(lanes_bacward, default)>=1]::bRoadmark0 { t_offset: 0.5; }
+way[highway][prop(lanes_bacward, default)>=2]::bRoadmark1 { t_offset: 1.5; }
+way[highway][prop(lanes_bacward, default)>=3]::bRoadmark2 { t_offset: 2.5; }
+way[highway][prop(lanes_bacward, default)>=4]::bRoadmark3 { t_offset: 3.5; }
+way[highway][prop(lanes_bacward, default)>=5]::bRoadmark4 { t_offset: 4.5; }
+
+/* ## Divider offsets */
+/* ### One-way divider offsets */
+
+way[highway][oneway=yes]::*, way[highway][junction=roundabout]::* { t_divider_offset: eval(tag(lanes)/2); }
+
+way[highway][oneway=yes][placement="right_of:1"]::* { t_divider_offset: 1; }
+way[highway][oneway=yes][placement="right_of:2"]::* { t_divider_offset: 2; }
+way[highway][oneway=yes][placement="right_of:3"]::* { t_divider_offset: 3; }
+way[highway][oneway=yes][placement="right_of:4"]::* { t_divider_offset: 4; }
+way[highway][oneway=yes][placement="right_of:5"]::* { t_divider_offset: 5; }
+
+way[highway][oneway=yes][placement="left_of:1"]::* { t_divider_offset: 0; }
+way[highway][oneway=yes][placement="left_of:2"]::* { t_divider_offset: 1; }
+way[highway][oneway=yes][placement="left_of:3"]::* { t_divider_offset: 2; }
+way[highway][oneway=yes][placement="left_of:4"]::* { t_divider_offset: 3; }
+way[highway][oneway=yes][placement="left_of:5"]::* { t_divider_offset: 4; }
+
+way[highway][oneway=yes][placement="middle_of:1"]::* { t_divider_offset: 0.5; }
+way[highway][oneway=yes][placement="middle_of:2"]::* { t_divider_offset: 1.5; }
+way[highway][oneway=yes][placement="middle_of:3"]::* { t_divider_offset: 2.5; }
+way[highway][oneway=yes][placement="middle_of:4"]::* { t_divider_offset: 3.5; }
+way[highway][oneway=yes][placement="middle_of:5"]::* { t_divider_offset: 4.5; }
+
+/* ### Two-way divider offsets */
+
+way[highway][oneway!=yes]::* { t_divider_offset: eval((prop(lanes_forward)-prop(lanes_bacward))/2); }
+
+way[highway][oneway!=yes]["placement:forward"="right_of:1"]::* { t_divider_offset: 1; }
+way[highway][oneway!=yes]["placement:forward"="right_of:2"]::* { t_divider_offset: 2; }
+way[highway][oneway!=yes]["placement:forward"="right_of:3"]::* { t_divider_offset: 3; }
+way[highway][oneway!=yes]["placement:forward"="right_of:4"]::* { t_divider_offset: 4; }
+way[highway][oneway!=yes]["placement:forward"="right_of:5"]::* { t_divider_offset: 5; }
+
+way[highway][oneway!=yes]["placement:forward"="left_of:1"]::* { t_divider_offset: 0; }
+way[highway][oneway!=yes]["placement:forward"="left_of:2"]::* { t_divider_offset: 1; }
+way[highway][oneway!=yes]["placement:forward"="left_of:3"]::* { t_divider_offset: 2; }
+way[highway][oneway!=yes]["placement:forward"="left_of:4"]::* { t_divider_offset: 3; }
+way[highway][oneway!=yes]["placement:forward"="left_of:5"]::* { t_divider_offset: 4; }
+
+way[highway][oneway!=yes]["placement:forward"="middle_of:1"]::* { t_divider_offset: 0.5; }
+way[highway][oneway!=yes]["placement:forward"="middle_of:2"]::* { t_divider_offset: 1.5; }
+way[highway][oneway!=yes]["placement:forward"="middle_of:3"]::* { t_divider_offset: 2.5; }
+way[highway][oneway!=yes]["placement:forward"="middle_of:4"]::* { t_divider_offset: 3.5; }
+way[highway][oneway!=yes]["placement:forward"="middle_of:5"]::* { t_divider_offset: 4.5; }
+
+way[highway][oneway!=yes]["placement:backward"="right_of:1"]::* { t_divider_offset: -1; }
+way[highway][oneway!=yes]["placement:backward"="right_of:2"]::* { t_divider_offset: -2; }
+way[highway][oneway!=yes]["placement:backward"="right_of:3"]::* { t_divider_offset: -3; }
+way[highway][oneway!=yes]["placement:backward"="right_of:4"]::* { t_divider_offset: -4; }
+way[highway][oneway!=yes]["placement:backward"="right_of:5"]::* { t_divider_offset: -5; }
+
+way[highway][oneway!=yes]["placement:backward"="left_of:1"]::* { t_divider_offset: 0; }
+way[highway][oneway!=yes]["placement:backward"="left_of:2"]::* { t_divider_offset: -1; }
+way[highway][oneway!=yes]["placement:backward"="left_of:3"]::* { t_divider_offset: -2; }
+way[highway][oneway!=yes]["placement:backward"="left_of:4"]::* { t_divider_offset: -3; }
+way[highway][oneway!=yes]["placement:backward"="left_of:5"]::* { t_divider_offset: -4; }
+
+way[highway][oneway!=yes]["placement:backward"="middle_of:1"]::* { t_divider_offset: -0.5; }
+way[highway][oneway!=yes]["placement:backward"="middle_of:2"]::* { t_divider_offset: -1.5; }
+way[highway][oneway!=yes]["placement:backward"="middle_of:3"]::* { t_divider_offset: -2.5; }
+way[highway][oneway!=yes]["placement:backward"="middle_of:4"]::* { t_divider_offset: -3.5; }
+way[highway][oneway!=yes]["placement:backward"="middle_of:5"]::* { t_divider_offset: -4.5; }
+
+/* ## Offsets */
+
+way[highway]::* { t_offset: eval(prop(t_offset) + prop(t_divider_offset)); }
+
+way[highway][prop(lanes_forward, default)>=1][lane_markings=yes]::fLine0 { offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+way[highway][prop(lanes_forward, default)>=2][lane_markings=yes]::fLine1 { offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+way[highway][prop(lanes_forward, default)>=3][lane_markings=yes]::fLine2 { offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+way[highway][prop(lanes_forward, default)>=4][lane_markings=yes]::fLine3 { offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+way[highway][prop(lanes_forward, default)>=5][lane_markings=yes]::fLine4 { offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+way[highway][prop(lanes_forward, default)>=1][lane_markings=yes]::fLineZ { offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+
+way[highway][prop(lanes_bacward, default)>=2][lane_markings=yes]::bLine1 { offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+way[highway][prop(lanes_bacward, default)>=3][lane_markings=yes]::bLine2 { offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+way[highway][prop(lanes_bacward, default)>=4][lane_markings=yes]::bLine3 { offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+way[highway][prop(lanes_bacward, default)>=5][lane_markings=yes]::bLine4 { offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+
+way[highway][prop(lanes_forward, default)>=1]::fRoadmark0 { repeat-image-width: eval({{ roadmark_width }}); repeat-image-offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+way[highway][prop(lanes_forward, default)>=2]::fRoadmark1 { repeat-image-width: eval({{ roadmark_width }}); repeat-image-offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+way[highway][prop(lanes_forward, default)>=3]::fRoadmark2 { repeat-image-width: eval({{ roadmark_width }}); repeat-image-offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+way[highway][prop(lanes_forward, default)>=4]::fRoadmark3 { repeat-image-width: eval({{ roadmark_width }}); repeat-image-offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+way[highway][prop(lanes_forward, default)>=5]::fRoadmark4 { repeat-image-width: eval({{ roadmark_width }}); repeat-image-offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+
+way[highway][prop(lanes_bacward, default)>=1]::bRoadmark0 { repeat-image-width: eval({{ roadmark_width }}); repeat-image-offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+way[highway][prop(lanes_bacward, default)>=2]::bRoadmark1 { repeat-image-width: eval({{ roadmark_width }}); repeat-image-offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+way[highway][prop(lanes_bacward, default)>=3]::bRoadmark2 { repeat-image-width: eval({{ roadmark_width }}); repeat-image-offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+way[highway][prop(lanes_bacward, default)>=4]::bRoadmark3 { repeat-image-width: eval({{ roadmark_width }}); repeat-image-offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+way[highway][prop(lanes_bacward, default)>=5]::bRoadmark4 { repeat-image-width: eval({{ roadmark_width }}); repeat-image-offset: eval(prop(lane_width) * prop(pixel_per_metre) * (prop(t_offset))); }
+
+way[highway][prop(lanes_forward, default)>=1]::fRoadmark0 {
+	t: eval(get(prop(bus_lanes_list),0));
+	t_test: eval(prop(t)=="designated"); repeat-image: eval(prop(t_test)?"{{ roadmarking_bus }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t_test)?50*prop(pixel_per_metre):prop(repeat-image-spacing)); repeat-image-phase: eval(prop(t)?-15*prop(pixel_per_metre):prop(repeat-image-phase));
+
+	t: eval(get(prop(turn_lanes_forward_list),0));
+	t_test: eval(prop(t)=="left;through"         ); repeat-image: eval(prop(t_test)?"{{ f_arrow_leftthrough }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="left"                 ); repeat-image: eval(prop(t_test)?"{{ f_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_left"          ); repeat-image: eval(prop(t_test)?"{{ f_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_left"        ); repeat-image: eval(prop(t_test)?"{{ f_arrow_mergetoleft }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_right"       ); repeat-image: eval(prop(t_test)?"{{ f_arrow_mergetoright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="right"                ); repeat-image: eval(prop(t_test)?"{{ f_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_right"		 ); repeat-image: eval(prop(t_test)?"{{ f_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through"              ); repeat-image: eval(prop(t_test)?"{{ f_arrow_through }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;right"        ); repeat-image: eval(prop(t_test)?"{{ f_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;slight_right" ); repeat-image: eval(prop(t_test)?"{{ f_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+}
+way[highway][prop(lanes_forward, default)>=2]::fRoadmark1 {
+	t: eval(get(prop(bus_lanes_list),1));
+	t_test: eval(prop(t)=="designated"); repeat-image: eval(prop(t_test)?"{{ roadmarking_bus }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t_test)?50*prop(pixel_per_metre):prop(repeat-image-spacing)); repeat-image-phase: eval(prop(t)?-15*prop(pixel_per_metre):prop(repeat-image-phase));
+
+	t: eval(get(prop(turn_lanes_forward_list),1));
+	t_test: eval(prop(t)=="left;through"         ); repeat-image: eval(prop(t_test)?"{{ f_arrow_leftthrough }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="left"                 ); repeat-image: eval(prop(t_test)?"{{ f_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_left"		     ); repeat-image: eval(prop(t_test)?"{{ f_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_left"        ); repeat-image: eval(prop(t_test)?"{{ f_arrow_mergetoleft }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_right"       ); repeat-image: eval(prop(t_test)?"{{ f_arrow_mergetoright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="right"                ); repeat-image: eval(prop(t_test)?"{{ f_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_right"		 ); repeat-image: eval(prop(t_test)?"{{ f_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through"              ); repeat-image: eval(prop(t_test)?"{{ f_arrow_through }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;right"        ); repeat-image: eval(prop(t_test)?"{{ f_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;slight_right" ); repeat-image: eval(prop(t_test)?"{{ f_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+}
+way[highway][prop(lanes_forward, default)>=3]::fRoadmark2 {
+	t: eval(get(prop(bus_lanes_list),2));
+	t_test: eval(prop(t)=="designated"); repeat-image: eval(prop(t_test)?"{{ roadmarking_bus }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t_test)?50*prop(pixel_per_metre):prop(repeat-image-spacing)); repeat-image-phase: eval(prop(t)?-15*prop(pixel_per_metre):prop(repeat-image-phase));
+
+	t: eval(get(prop(turn_lanes_forward_list),2));
+	t_test: eval(prop(t)=="left;through"         ); repeat-image: eval(prop(t_test)?"{{ f_arrow_leftthrough }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="left"                 ); repeat-image: eval(prop(t_test)?"{{ f_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_left"		     ); repeat-image: eval(prop(t_test)?"{{ f_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_left"        ); repeat-image: eval(prop(t_test)?"{{ f_arrow_mergetoleft }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_right"       ); repeat-image: eval(prop(t_test)?"{{ f_arrow_mergetoright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="right"                ); repeat-image: eval(prop(t_test)?"{{ f_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_right"		 ); repeat-image: eval(prop(t_test)?"{{ f_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through"              ); repeat-image: eval(prop(t_test)?"{{ f_arrow_through }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;right"        ); repeat-image: eval(prop(t_test)?"{{ f_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;slight_right" ); repeat-image: eval(prop(t_test)?"{{ f_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+}
+way[highway][prop(lanes_forward, default)>=4]::fRoadmark3 {
+	t: eval(get(prop(bus_lanes_list),3));
+	t_test: eval(prop(t)=="designated"); repeat-image: eval(prop(t_test)?"{{ roadmarking_bus }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t_test)?50*prop(pixel_per_metre):prop(repeat-image-spacing)); repeat-image-phase: eval(prop(t)?-15*prop(pixel_per_metre):prop(repeat-image-phase));
+
+	t: eval(get(prop(turn_lanes_forward_list),3));
+	t_test: eval(prop(t)=="left;through"         ); repeat-image: eval(prop(t_test)?"{{ f_arrow_leftthrough }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="left"                 ); repeat-image: eval(prop(t_test)?"{{ f_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_left"		     ); repeat-image: eval(prop(t_test)?"{{ f_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_left"        ); repeat-image: eval(prop(t_test)?"{{ f_arrow_mergetoleft }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_right"       ); repeat-image: eval(prop(t_test)?"{{ f_arrow_mergetoright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="right"                ); repeat-image: eval(prop(t_test)?"{{ f_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_right"		 ); repeat-image: eval(prop(t_test)?"{{ f_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through"              ); repeat-image: eval(prop(t_test)?"{{ f_arrow_through }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;right"        ); repeat-image: eval(prop(t_test)?"{{ f_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;slight_right" ); repeat-image: eval(prop(t_test)?"{{ f_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+}
+way[highway][prop(lanes_forward, default)>=5]::fRoadmark4 {
+	t: eval(get(prop(bus_lanes_list),4));
+	t_test: eval(prop(t)=="designated"); repeat-image: eval(prop(t_test)?"{{ roadmarking_bus }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t_test)?50*prop(pixel_per_metre):prop(repeat-image-spacing)); repeat-image-phase: eval(prop(t)?-15*prop(pixel_per_metre):prop(repeat-image-phase));
+
+	t: eval(get(prop(turn_lanes_forward_list),4));
+	t_test: eval(prop(t)=="left;through"         ); repeat-image: eval(prop(t_test)?"{{ f_arrow_leftthrough }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="left"                 ); repeat-image: eval(prop(t_test)?"{{ f_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_left"		     ); repeat-image: eval(prop(t_test)?"{{ f_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_left"        ); repeat-image: eval(prop(t_test)?"{{ f_arrow_mergetoleft }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_right"       ); repeat-image: eval(prop(t_test)?"{{ f_arrow_mergetoright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="right"                ); repeat-image: eval(prop(t_test)?"{{ f_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_right"		 ); repeat-image: eval(prop(t_test)?"{{ f_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through"              ); repeat-image: eval(prop(t_test)?"{{ f_arrow_through }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;right"        ); repeat-image: eval(prop(t_test)?"{{ f_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;slight_right" ); repeat-image: eval(prop(t_test)?"{{ f_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+}
+
+way[highway][prop(lanes_bacward, default)>=1]::bRoadmark0 {
+	t: eval(get(prop(bus_lanes_bacward_list),0));
+	t_test: eval(prop(t)=="designated"); repeat-image: eval(prop(t_test)?"{{ roadmarking_bus }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t_test)?50*prop(pixel_per_metre):prop(repeat-image-spacing)); repeat-image-phase: eval(prop(t)?-15*prop(pixel_per_metre):prop(repeat-image-phase));
+
+	t: eval(get(prop(turn_lanes_bacward_list),0));
+	t_test: eval(prop(t)=="left;through"         ); repeat-image: eval(prop(t_test)?"{{ b_arrow_leftthrough }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="left"                 ); repeat-image: eval(prop(t_test)?"{{ b_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_left"          ); repeat-image: eval(prop(t_test)?"{{ b_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_left"        ); repeat-image: eval(prop(t_test)?"{{ b_arrow_mergetoleft }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_right"       ); repeat-image: eval(prop(t_test)?"{{ b_arrow_mergetoright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="right"                ); repeat-image: eval(prop(t_test)?"{{ b_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_right"         ); repeat-image: eval(prop(t_test)?"{{ b_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through"              ); repeat-image: eval(prop(t_test)?"{{ b_arrow_through }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;right"        ); repeat-image: eval(prop(t_test)?"{{ b_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;slight_right" ); repeat-image: eval(prop(t_test)?"{{ b_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+}
+way[highway][prop(lanes_bacward, default)>=2]::bRoadmark1 {
+	t: eval(get(prop(bus_lanes_bacward_list),1));
+	t_test: eval(prop(t)=="designated"); repeat-image: eval(prop(t_test)?"{{ roadmarking_bus }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t_test)?50*prop(pixel_per_metre):prop(repeat-image-spacing)); repeat-image-phase: eval(prop(t)?-15*prop(pixel_per_metre):prop(repeat-image-phase));
+
+	t: eval(get(prop(turn_lanes_bacward_list),1));
+	t_test: eval(prop(t)=="left;through"         ); repeat-image: eval(prop(t_test)?"{{ b_arrow_leftthrough }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="left"                 ); repeat-image: eval(prop(t_test)?"{{ b_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_left"		     ); repeat-image: eval(prop(t_test)?"{{ b_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_left"        ); repeat-image: eval(prop(t_test)?"{{ b_arrow_mergetoleft }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_right"       ); repeat-image: eval(prop(t_test)?"{{ b_arrow_mergetoright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="right"                ); repeat-image: eval(prop(t_test)?"{{ b_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_right"		 ); repeat-image: eval(prop(t_test)?"{{ b_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through"              ); repeat-image: eval(prop(t_test)?"{{ b_arrow_through }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;right"        ); repeat-image: eval(prop(t_test)?"{{ b_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;slight_right" ); repeat-image: eval(prop(t_test)?"{{ b_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+}
+way[highway][prop(lanes_bacward, default)>=3]::bRoadmark2 {
+	t: eval(get(prop(bus_lanes_bacward_list),2));
+	t_test: eval(prop(t)=="designated"); repeat-image: eval(prop(t_test)?"{{ roadmarking_bus }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t_test)?50*prop(pixel_per_metre):prop(repeat-image-spacing)); repeat-image-phase: eval(prop(t)?-15*prop(pixel_per_metre):prop(repeat-image-phase));
+
+	t: eval(get(prop(turn_lanes_bacward_list),2));
+	t_test: eval(prop(t)=="left;through"         ); repeat-image: eval(prop(t_test)?"{{ b_arrow_leftthrough }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="left"                 ); repeat-image: eval(prop(t_test)?"{{ b_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_left"		     ); repeat-image: eval(prop(t_test)?"{{ b_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_left"        ); repeat-image: eval(prop(t_test)?"{{ b_arrow_mergetoleft }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_right"       ); repeat-image: eval(prop(t_test)?"{{ b_arrow_mergetoright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="right"                ); repeat-image: eval(prop(t_test)?"{{ b_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_right"         ); repeat-image: eval(prop(t_test)?"{{ b_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through"              ); repeat-image: eval(prop(t_test)?"{{ b_arrow_through }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;right"        ); repeat-image: eval(prop(t_test)?"{{ b_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;slight_right" ); repeat-image: eval(prop(t_test)?"{{ b_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+}
+way[highway][prop(lanes_bacward, default)>=4]::bRoadmark3 {
+	t: eval(get(prop(bus_lanes_bacward_list),3));
+	t_test: eval(prop(t)=="designated"); repeat-image: eval(prop(t_test)?"{{ roadmarking_bus }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t_test)?50*prop(pixel_per_metre):prop(repeat-image-spacing)); repeat-image-phase: eval(prop(t)?-15*prop(pixel_per_metre):prop(repeat-image-phase));
+
+	t: eval(get(prop(turn_lanes_bacward_list),3));
+	t_test: eval(prop(t)=="left;through"         ); repeat-image: eval(prop(t_test)?"{{ b_arrow_leftthrough }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="left"                 ); repeat-image: eval(prop(t_test)?"{{ b_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_left"		     ); repeat-image: eval(prop(t_test)?"{{ b_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_left"        ); repeat-image: eval(prop(t_test)?"{{ b_arrow_mergetoleft }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_right"       ); repeat-image: eval(prop(t_test)?"{{ b_arrow_mergetoright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="right"                ); repeat-image: eval(prop(t_test)?"{{ b_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_right"         ); repeat-image: eval(prop(t_test)?"{{ b_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through"              ); repeat-image: eval(prop(t_test)?"{{ b_arrow_through }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;right"        ); repeat-image: eval(prop(t_test)?"{{ b_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;slight_right" ); repeat-image: eval(prop(t_test)?"{{ b_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+}
+way[highway][prop(lanes_bacward, default)>=5]::bRoadmark4 {
+	t: eval(get(prop(bus_lanes_bacward_list),4));
+	t_test: eval(prop(t)=="designated"); repeat-image: eval(prop(t_test)?"{{ roadmarking_bus }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t_test)?50*prop(pixel_per_metre):prop(repeat-image-spacing)); repeat-image-phase: eval(prop(t)?-15*prop(pixel_per_metre):prop(repeat-image-phase));
+
+	t: eval(get(prop(turn_lanes_bacward_list),4));
+	t_test: eval(prop(t)=="left;through"         ); repeat-image: eval(prop(t_test)?"{{ b_arrow_leftthrough }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="left"                 ); repeat-image: eval(prop(t_test)?"{{ b_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_left"		     ); repeat-image: eval(prop(t_test)?"{{ b_arrow_left }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_left"        ); repeat-image: eval(prop(t_test)?"{{ b_arrow_mergetoleft }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="merge_to_right"       ); repeat-image: eval(prop(t_test)?"{{ b_arrow_mergetoright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="right"                ); repeat-image: eval(prop(t_test)?"{{ b_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="slight_right"         ); repeat-image: eval(prop(t_test)?"{{ b_arrow_right }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through"              ); repeat-image: eval(prop(t_test)?"{{ b_arrow_through }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;right"        ); repeat-image: eval(prop(t_test)?"{{ b_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+	t_test: eval(prop(t)=="through;slight_right" ); repeat-image: eval(prop(t_test)?"{{ b_arrow_throughright }}":prop(repeat-image)); repeat-image-spacing: eval(prop(t)?{{ arrow_spacing }}:prop(repeat-image-spacing));
+}
+
+/* ### Divider */
+
+way[highway][divider=solid_line]::divider {
+	color: white;
+	width: eval(0.18*prop(pixel_per_metre));
+
+	offset: eval(prop(lane_width) * prop(pixel_per_metre) * prop(t_offset));
+}
+
+way[highway][divider=dashed_line]::divider {
+	color: white;
+	width: eval(0.18*prop(pixel_per_metre));
+	dashes: eval(1.8*prop(pixel_per_metre));
+
+	offset: eval(prop(lane_width) * prop(pixel_per_metre) * prop(t_offset));
+}
+
+way[highway][divider=double_solid_line]::divider1 {
+	color: white;
+	width: eval(0.18*prop(pixel_per_metre));
+
+	offset: eval((prop(lane_width) * prop(t_offset) - 0.18) * prop(pixel_per_metre));
+}
+way[highway][divider=double_solid_line]::divider2 {
+	color: white;
+	width: eval(0.18*prop(pixel_per_metre));
+
+	offset: eval((prop(lane_width) * prop(t_offset) + 0.18) * prop(pixel_per_metre));
+}

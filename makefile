@@ -17,7 +17,8 @@ all: \
 	power/edp/edp.josm.mapcss \
 	power/eda/eda.josm.mapcss \
 	power/eem/eem.josm.mapcss \
-	power/openinframap/openinframap.josm.mapcss
+	power/openinframap/openinframap.josm.mapcss \
+	micromapping/neukolln-custom/arrows.josm.mapcss
 
 watch:
 	find . \( -name .git -o -name .venv -o -name __pycache__ \) -prune -o -type f ! -name '*.josm.mapcss' ! -name '*.josm.mapcss.*' -print | entr -n make -B all
@@ -31,6 +32,7 @@ power/edp/edp.josm.mapcss: \
 	power/edp/edp.mapcss \
 	power/power.mapcss \
 	power/busbar.mapcss \
+	common/pixel_per_metre.mapcss \
 	$(POWER_COMMON) \
 	preprocess.py
 	$(PYTHON) preprocess.py "$<" > "$@"
@@ -40,6 +42,7 @@ power/eda/eda.josm.mapcss: \
 	power/eda/power_switch_remote.svg \
 	power/power.mapcss \
 	power/busbar.mapcss \
+	common/pixel_per_metre.mapcss \
 	$(POWER_COMMON) \
 	$(UNIFILAR) \
 	preprocess.py
@@ -49,6 +52,7 @@ power/eem/eem.josm.mapcss: \
 	power/eem/eem.mapcss \
 	power/power.mapcss \
 	power/busbar.mapcss \
+	common/pixel_per_metre.mapcss \
 	$(POWER_COMMON) \
 	preprocess.py
 	$(PYTHON) preprocess.py "$<" > "$@"
@@ -59,3 +63,9 @@ power/openinframap/openinframap.josm.mapcss: \
 	preprocess.py
 	$(PYTHON) preprocess.py "$<" > "$@"
 
+micromapping/neukolln-custom/arrows.josm.mapcss: \
+	micromapping/neukolln-custom/arrows.mapcss \
+	common/pixel_per_metre.mapcss \
+	common/zoom.mapcss \
+	preprocess.py
+	$(PYTHON) preprocess.py "$<" > "$@"
