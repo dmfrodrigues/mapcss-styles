@@ -1,3 +1,10 @@
+/*
+This style expands on the default JOSM style to enhance the micromapping
+experience. Its main features are:
+- Realistic highway rendering, with number of lanes, turning arrows, and more.
+- Enhanced footway and crossing visualization.
+*/
+
 {% include "../common/zoom.mapcss" %}
 {% include "../common/pixel_per_metre.mapcss" %}
 {% from "../common/pixel_per_metre.mapcss" import pixel_per_metre %}
