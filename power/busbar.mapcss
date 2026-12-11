@@ -3,6 +3,7 @@ This file defines the styling for busbars in the power infrastructure mapping st
 */
 
 {% include "../common/pixel_per_metre.mapcss" %}
+{% from "../common/pixel_per_metre.mapcss" import pixel_per_metre %}
 
 way[power=line][line=busbar][cables=3][voltage]::* { t_voltage: tag("voltage"); }
 
@@ -18,6 +19,6 @@ way[power=line][line=busbar][cables=3][voltage>=150000]::* { t_width_cables: 4.7
 way[power=line][line=busbar][cables=3][voltage>=220000]::* { t_width_cables: 5; }
 way[power=line][line=busbar][cables=3][voltage>=400000]::* { t_width_cables: 8.3; }
 
-way[power=line][line=busbar][cables=3]::cable1 { offset: eval(-0.5*prop(t_width_cables,"default")*prop(pixel_per_metre,"default")); }
+way[power=line][line=busbar][cables=3]::cable1 { offset: eval(-0.5*prop(t_width_cables,"default")*({{ pixel_per_metre }})); }
 way[power=line][line=busbar][cables=3]::cable2 { offset:  0; }
-way[power=line][line=busbar][cables=3]::cable3 { offset: eval(0.5*prop(t_width_cables,"default")*prop(pixel_per_metre,"default")); }
+way[power=line][line=busbar][cables=3]::cable3 { offset: eval(0.5*prop(t_width_cables,"default")*({{ pixel_per_metre }})); }

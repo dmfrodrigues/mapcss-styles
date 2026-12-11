@@ -1,0 +1,378 @@
+{% include "../../common/zoom.mapcss" %}
+{% include "../../common/pixel_per_metre.mapcss" %}
+{% from "../../common/pixel_per_metre.mapcss" import pixel_per_metre %}
+
+/* # Arrows and roadmarks */
+/* ## Constants */
+{% set f_arrow_leftthrough = "mapstyle/symbols/traffic_signs/arrows/forward/left;through.svg" | data_uri %}
+{% set f_arrow_left = "mapstyle/symbols/traffic_signs/arrows/forward/left.svg" | data_uri %}
+{% set f_arrow_mergetoleft = "mapstyle/symbols/traffic_signs/arrows/forward/merge_to_left.svg" | data_uri %}
+{% set f_arrow_mergetoright = "mapstyle/symbols/traffic_signs/arrows/forward/merge_to_right.svg" | data_uri %}
+{% set f_arrow_right = "mapstyle/symbols/traffic_signs/arrows/forward/right.svg" | data_uri %}
+{% set f_arrow_through = "mapstyle/symbols/traffic_signs/arrows/forward/through.svg" | data_uri %}
+{% set f_arrow_throughright = "mapstyle/symbols/traffic_signs/arrows/forward/through;right.svg" | data_uri %}
+
+{% set b_arrow_leftthrough = "mapstyle/symbols/traffic_signs/arrows/backward/left;through.svg" | data_uri %}
+{% set b_arrow_left = "mapstyle/symbols/traffic_signs/arrows/backward/left.svg" | data_uri %}
+{% set b_arrow_mergetoleft = "mapstyle/symbols/traffic_signs/arrows/backward/merge_to_left.svg" | data_uri %}
+{% set b_arrow_mergetoright = "mapstyle/symbols/traffic_signs/arrows/backward/merge_to_right.svg" | data_uri %}
+{% set b_arrow_right = "mapstyle/symbols/traffic_signs/arrows/backward/right.svg" | data_uri %}
+{% set b_arrow_through = "mapstyle/symbols/traffic_signs/arrows/backward/through.svg" | data_uri %}
+{% set b_arrow_throughright = "mapstyle/symbols/traffic_signs/arrows/backward/through;right.svg" | data_uri %}
+
+{% set roadmarking_bus = "mapstyle/symbols/traffic_signs/road_marking/bus.svg" | data_uri %}
+
+{% set arrow_spacing = '5.5*(' ~ pixel_per_metre ~ ')' %}
+{% set roadmark_width = '5.5*(' ~ pixel_per_metre ~ ')' %}
+{% set line_width = '0.18*(' ~ pixel_per_metre ~ ')' %}
+{% set line_dashes = '1.8*(' ~ pixel_per_metre ~ ')' %}
+{% set distance_between_double_lines = 0.35 %}
+
+/* ## One-way */
+/* ### Initialization */
+
+/* f_lanes, b_lanes - number of forward and backward lanes */
+way[highway][oneway=yes         ][lanes                            ],
+way[highway][junction=roundabout][lanes                            ]{ f_lanes: eval(tag(lanes)); b_lanes: 0; }
+way[highway][oneway=-1          ][lanes                            ]{ b_lanes: eval(tag(lanes)); f_lanes: 0; }
+way[highway][!oneway            ]["lanes:forward"]["lanes:backward"]{ f_lanes: eval(tag("lanes:forward")); b_lanes: eval(tag("lanes:backward")); }
+
+/* f_lanes_width, b_lanes_width - width of forward and backward lanes */
+way[highway][oneway=yes         ][lanes           ]["width:lanes"         ],
+way[highway][junction=roundabout][lanes           ]["width:lanes"         ]{ f_lanes_width: eval(split("|", tag("width:lanes"         ))); }
+way[highway][!oneway            ]["lanes:forward" ]["width:lanes:forward" ]{ f_lanes_width: eval(split("|", tag("width:lanes:forward" ))); }
+way[highway][oneway=-1          ][lanes           ]["width:lanes"         ]{ b_lanes_width: eval(split("|", tag("width:lanes"         ))); }
+way[highway][!oneway            ]["lanes:backward"]["width:lanes:backward"]{ b_lanes_width: eval(split("|", tag("width:lanes:backward"))); }
+
+way[highway][lanes][width] { lanes_width: eval(tag(width)/tag(lanes)); }
+
+/* f_turn(s), b_turn(s) - list of forward and backward turn arrows */
+way[highway][oneway=yes]["turn"],
+way[highway][junction=roundabout]["turn"]{ f_turn: tag("turn"); }
+way[highway][oneway=yes]["turn:lanes"],
+way[highway][junction=roundabout]["turn:lanes"]{ f_turns: eval(split("|",tag("turn:lanes"))); }
+
+way[highway][oneway=-1]["turn"]{ b_turns: eval(split("|",tag("turn"))); }
+way[highway][oneway=-1]["turn:lanes"]{ b_turns: eval(split("|",tag("turn:lanes"))); }
+
+way[highway][!oneway]["turn:lanes:forward"]{ f_turns: eval(split("|",tag("turn:lanes:forward"))); }
+
+way[highway][!oneway]["turn:lanes:backward"]{ b_turns: eval(split("|",tag("turn:lanes:backward"))); }
+
+/* f_changes, b_changes - list of forward and backward lane changes */
+way[highway][oneway=yes]["change:lanes"],
+way[highway][junction=roundabout]["change:lanes"]{ f_changes: eval(split("|",tag("change:lanes"))); }
+
+way[highway][oneway=-1]["change:lanes"]{ b_changes: eval(split("|",tag("change:lanes"))); }
+
+way[highway][!oneway]["change:lanes:forward"]{ f_changes: eval(split("|",tag("change:lanes:forward"))); }
+
+way[highway][!oneway]["change:lanes:backward"]{ b_changes: eval(split("|",tag("change:lanes:backward"))); }
+
+/* f_buslanes - list of forward bus lanes */
+way[highway][oneway][bus=designated]{ f_buslane: tag("bus"); }
+way[highway][oneway]["bus:lanes"]{ f_buslanes: eval(split("|",tag("bus:lanes"))); }
+
+way[highway][oneway][psv=designated]{ f_buslane: tag("psv"); }
+way[highway][oneway]["psv:lanes"]{ f_buslanes: eval(split("|",tag("psv:lanes"))); }
+
+/*
+### Lines & roadmarks
+
+offsets are positive to the left and negative to the right of the lane centerline.
+
+fLine1 is the line to the right of the 1st forward lane (closest to the center of the road)
+
+*/
+
+{% set  MAX_F_LANES = 5 %}
+{% set  MAX_B_LANES = 5 %}
+
+/* Roadmarks */
+{% for i in range(MAX_F_LANES, 0, -1) %}
+way[highway][prop(f_lanes, default)>={{ i }}]::fRoadmark{{ i }} {
+	roadmark: eval(get(prop(f_buslanes, default),1)=="designated" ? "bus" : "");
+	roadmark: eval(prop(roadmark) ? prop(roadmark) : get(prop(f_turns, default), {{ i-1 }}));
+
+	repeat-image: eval(prop(roadmark) == "bus" ? "{{ roadmarking_bus }}":prop(repeat-image));
+	repeat-image-spacing: eval(prop(roadmark) == "bus" ? 50*({{ pixel_per_metre }}) : prop(repeat-image-spacing));
+	repeat-image-phase: eval(prop(roadmark) == "bus" ? -15*({{ pixel_per_metre }}) : prop(repeat-image-phase));
+
+	repeat-image: eval(prop(roadmark)=="left;through"        ? "{{ f_arrow_left }}"        : prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="left"                ? "{{ f_arrow_left }}"        : prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="slight_left"		 ? "{{ f_arrow_left }}"        : prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="merge_to_left"       ? "{{ f_arrow_mergetoleft }}" : prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="merge_to_right"      ? "{{ f_arrow_mergetoright }}": prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="right"               ? "{{ f_arrow_right }}"       : prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="slight_right"		 ? "{{ f_arrow_right }}"       : prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="through"             ? "{{ f_arrow_through }}"     : prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="through;right"       ? "{{ f_arrow_throughright }}": prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="through;slight_right"? "{{ f_arrow_throughright }}": prop(repeat-image));
+	repeat-image-spacing: eval(prop(roadmark) != "bus" && prop(roadmark) != "" ? {{ arrow_spacing }}:prop(repeat-image-spacing));
+
+	repeat-image-width: eval({{ roadmark_width }});
+
+	lane_width: eval(get(prop(f_lanes_width, default), {{ i-1 }}));
+	lane_width: eval(prop(lane_width) ? prop(lane_width) : prop(lanes_width, default));
+
+	/* offset of the left line of this lane, measured from the right edge of the road */
+	offset_of_left_line: eval(
+		prop(lane_width)
+		+ (
+			is_prop_set(offset_of_left_line, "fRoadmark{{ i+1 }}") ?
+				prop(offset_of_left_line, "fRoadmark{{ i+1 }}") :
+				0
+		)
+	);
+	offset_of_roadmark: eval(prop(offset_of_left_line) - prop(lane_width)/2);
+}
+{% endfor %}
+
+{% for i in range(1, MAX_B_LANES) %}
+way[highway][prop(b_lanes, default)>={{ i }}]::bRoadmark{{ i }} {
+	roadmark: eval(get(prop(b_buslanes, default),1)=="designated" ? "bus" : "");
+	roadmark: eval(prop(roadmark) ? prop(roadmark) : get(prop(b_turns, default), {{ i-1 }}));
+
+	repeat-image: eval(prop(roadmark) == "bus" ? "{{ roadmarking_bus }}":prop(repeat-image));
+	repeat-image-spacing: eval(prop(roadmark) == "bus" ? 50*({{ pixel_per_metre }}) : prop(repeat-image-spacing));
+	repeat-image-phase: eval(prop(roadmark) == "bus" ? -15*({{ pixel_per_metre }}) : prop(repeat-image-phase));
+
+	repeat-image: eval(prop(roadmark)=="left;through"        ? "{{ b_arrow_left }}"        : prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="left"                ? "{{ b_arrow_left }}"        : prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="slight_left"		 ? "{{ b_arrow_left }}"        : prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="merge_to_left"       ? "{{ b_arrow_mergetoleft }}" : prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="merge_to_right"      ? "{{ b_arrow_mergetoright }}": prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="right"               ? "{{ b_arrow_right }}"       : prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="slight_right"		 ? "{{ b_arrow_right }}"       : prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="through"             ? "{{ b_arrow_through }}"     : prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="through;right"       ? "{{ b_arrow_throughright }}": prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="through;slight_right"? "{{ b_arrow_throughright }}": prop(repeat-image));
+	repeat-image-spacing: eval(prop(roadmark) != "bus" && prop(roadmark) != "" ? {{ arrow_spacing }}:prop(repeat-image-spacing));
+
+	repeat-image-width: eval({{ roadmark_width }});
+
+	lane_width: eval(get(prop(b_lanes_width, default), {{ i-1 }}));
+	lane_width: eval(prop(lane_width) ? prop(lane_width) : prop(lanes_width, default));
+}
+{% endfor %}
+way[highway][prop(b_lanes, default)>=1]::bRoadmark1 {
+	/* offset of the right line of this backwards lane, measured from the right edge of the road */
+	offset_of_right_line: eval(
+		prop(lane_width)
+		+ (
+			is_prop_set(offset_of_left_line, "fRoadmark1") ?
+				prop(offset_of_left_line, "fRoadmark1") :
+				0
+		)
+	);
+	offset_of_roadmark: eval(prop(offset_of_right_line) - prop(lane_width)/2);
+}
+{% for i in range(2, MAX_B_LANES) %}
+way[highway][prop(b_lanes, default)>={{ i }}]::bRoadmark{{ i }} {
+	/* offset of the left line of this backwards lane, measured from the right edge of the road */
+	offset_of_right_line: eval(
+		prop(lane_width) +
+		prop(offset_of_right_line, "bRoadmark{{ i-1 }}")
+	);
+	offset_of_roadmark: eval(prop(offset_of_right_line) - prop(lane_width)/2);
+}
+{% endfor %}
+
+/* Lane lines */
+/* These loops draw the lane markings between lanes of the same direction; fLine1 is the divider between forward lanes 1 and 2 */
+{% for i in range(1, MAX_F_LANES) %}
+way[highway][lane_markings=yes][prop(f_lanes, default)>{{ i }}]::fLine{{ i }} {
+	modifier: true;
+	color: white;
+	width: eval({{ line_width }});
+	offset_of_line: eval(prop(offset_of_left_line, "fRoadmark{{ i+1 }}"));
+	dashes: eval({{ line_dashes }});
+
+	change_left: eval(any(get(prop(f_changes, default), {{ i-1 }}), "none"));
+	change_right: eval(any(get(prop(f_changes, default), {{ i }}), "none"));
+	change_from_left_to_right: eval(prop(change_left)!="no" && prop(change_left)!="not_right");
+	change_from_right_to_left: eval(prop(change_right)!="no" && prop(change_right)!="not_left");
+
+	/* Cars can change lanes in both directions */
+	dashes: eval(!prop(change_from_left_to_right) && !prop(change_from_right_to_left) ? none : prop(dashes));
+
+	/* Lane changing rules are assymetric */
+	offset_of_line: eval(
+		prop(change_from_left_to_right) != prop(change_from_right_to_left) ?
+		prop(offset_of_line) + {{ distance_between_double_lines }}/2 :
+		prop(offset_of_line)
+	);
+	/* Cars can only change lanes from right to left */
+	dashes: eval(!prop(change_from_left_to_right) && prop(change_from_right_to_left) ? none : prop(dashes));
+}
+way[highway][lane_markings=yes][prop(f_lanes, default)>{{ i }}]::fLine{{ i }}_parallel {
+	modifier: true;
+	color: white;
+	width: eval({{ line_width }});
+	offset_of_line: eval(prop(offset_of_left_line, "fRoadmark{{ i+1 }}"));
+	offset_of_line: eval(
+		prop(change_from_left_to_right, "fLine{{ i }}") != prop(change_from_right_to_left, "fLine{{ i }}") ?
+		prop(offset_of_line) - {{ distance_between_double_lines }}/2 :
+		prop(offset_of_line)
+	);
+
+	/* We start with the default dashes for the parallel line */
+	dashes: eval({{ line_dashes }});
+
+	/* Cars can only change lanes from left to right */
+	dashes: eval(prop(change_from_left_to_right, "fLine{{ i }}") && !prop(change_from_right_to_left, "fLine{{ i }}") ? none : prop(dashes));
+}
+{% endfor %}
+
+{% for i in range(1, MAX_B_LANES) %}
+way[highway][lane_markings=yes][prop(b_lanes, default)>{{ i }}]::bLine{{ i }} {
+	modifier: true;
+	color: white;
+	width: eval({{ line_width }});
+	dashes: eval({{ line_dashes }});
+	offset_of_line: eval(prop(offset_of_right_line, "bRoadmark{{ i }}"));
+}
+{% endfor %}
+
+/* Draw carriageway limits */
+way[highway][lane_markings=yes]::fLineZ {
+	modifier: true;
+	color: white;
+	width: eval({{ line_width }});
+	offset_of_line: 0;
+}
+way[highway][lane_markings=yes]::bLineZ {
+	modifier: true;
+	color: white;
+	width: eval({{ line_width }});
+	offset_of_line: eval(tag(width));
+}
+
+
+/* Offset of placement */
+
+way[highway][!placement] { offset_of_placement: tag(width)/2; }
+{% for i in range(1, MAX_F_LANES) %}
+way[highway][placement="left_of:{{ i }}"  ], way[highway]["placement:forward"="left_of:{{ i }}"  ] { offset_of_placement: eval(prop(offset_of_left_line, "fRoadmark{{ i }}")); }
+way[highway][placement="right_of:{{ i }}" ], way[highway]["placement:forward"="right_of:{{ i }}" ] { offset_of_placement: eval(prop(offset_of_left_line, "fRoadmark{{ i }}") - prop(lane_width, "fRoadmark{{ i }}")); }
+way[highway][placement="middle_of:{{ i }}"], way[highway]["placement:forward"="middle_of:{{ i }}"] { offset_of_placement: eval(prop(offset_of_roadmark, "fRoadmark{{ i }}")); }
+{% endfor %}
+{% for i in range(1, MAX_B_LANES) %}
+way[highway]["placement:backward"="left_of:{{ i }}"  ] { offset_of_placement: eval(prop(offset_of_right_line, "bRoadmark{{ i }}") - prop(lane_width, "bRoadmark{{ i }}")); }
+way[highway]["placement:backward"="right_of:{{ i }}" ] { offset_of_placement: eval(prop(offset_of_right_line, "bRoadmark{{ i }}")); }
+way[highway]["placement:backward"="middle_of:{{ i }}"] { offset_of_placement: eval(prop(offset_of_roadmark, "bRoadmark{{ i }}")); }
+{% endfor %}
+
+/* ## Offsets */
+
+/* Set actual offsets */
+/* forward roadmarks */
+{% for i in range(1, MAX_F_LANES+1) %}
+way[highway][prop(f_lanes, default)>={{ i }}]::fRoadmark{{ i }} {
+	repeat-image-offset: eval(
+		(
+			prop(offset_of_roadmark)-prop(offset_of_placement, default)
+		) * {{ pixel_per_metre }}
+	);
+}
+{% endfor %}
+/* backward roadmarks */
+{% for i in range(1, MAX_B_LANES+1) %}
+way[highway][prop(b_lanes, default)>={{ i }}]::bRoadmark{{ i }} {
+	repeat-image-offset: eval(
+		(
+			prop(offset_of_roadmark)-prop(offset_of_placement, default)
+		) * {{ pixel_per_metre }}
+	);
+}
+{% endfor %}
+/* forward lane lines */
+{% for i in range(1, MAX_F_LANES) %}
+way[highway][lane_markings=yes][prop(f_lanes, default)>{{ i }}]::fLine{{ i }} {
+	offset: eval(
+		(
+			prop(offset_of_line) - prop(offset_of_placement, default)
+		) * {{ pixel_per_metre }}
+	);
+}
+way[highway][lane_markings=yes][prop(f_lanes, default)>{{ i }}]::fLine{{ i }}_parallel {
+	offset: eval(
+		(
+			prop(offset_of_line) - prop(offset_of_placement, default)
+		) * {{ pixel_per_metre }}
+	);
+}
+{% endfor %}
+/* backward lane lines */
+{% for i in range(1, MAX_B_LANES) %}
+way[highway][lane_markings=yes][prop(b_lanes, default)>{{ i }}]::bLine{{ i }} {
+	offset: eval(
+		(
+			prop(offset_of_line) - prop(offset_of_placement, default)
+		) * {{ pixel_per_metre }}
+	);
+}
+{% endfor %}
+/* right carriageway limit */
+way[highway][lane_markings=yes]::fLineZ
+{
+	offset: eval(
+		(
+			prop(offset_of_line) - prop(offset_of_placement, default)
+		) * {{ pixel_per_metre }}
+	);
+}
+/* left carriageway limit */
+way[highway][lane_markings=yes]::bLineZ
+{
+	offset: eval(
+		(
+			prop(offset_of_line) - prop(offset_of_placement, default)
+		) * {{ pixel_per_metre }}
+	);
+}
+
+/* ### Divider */
+way[highway][divider=solid_line]::divider {
+	color: white;
+	width: eval({{ line_width }});
+
+	offset: eval(
+		(
+			prop(offset_of_left_line, "fRoadmark1") - prop(offset_of_placement, default)
+		) * {{ pixel_per_metre }}
+	);
+}
+
+way[highway][divider=dashed_line]::divider {
+	color: white;
+	width: eval({{ line_width }});
+	dashes: eval({{ line_dashes }});
+
+	offset: eval(
+		(
+			prop(offset_of_left_line, "fRoadmark1") - prop(offset_of_placement, default)
+		) * {{ pixel_per_metre }}
+	);
+}
+
+way[highway][divider=double_solid_line]::divider1 {
+	color: white;
+	width: eval({{ line_width }});
+
+	offset: eval(
+		(
+			prop(offset_of_left_line, "fRoadmark1") - {{ distance_between_double_lines }}/2 - prop(offset_of_placement, default)
+		) * {{ pixel_per_metre }}
+	);
+}
+way[highway][divider=double_solid_line]::divider2 {
+	color: white;
+	width: eval({{ line_width }});
+
+	offset: eval(
+		(
+			prop(offset_of_left_line, "fRoadmark1") + {{ distance_between_double_lines }}/2 - prop(offset_of_placement, default)
+		) * {{ pixel_per_metre }}
+	);
+}
