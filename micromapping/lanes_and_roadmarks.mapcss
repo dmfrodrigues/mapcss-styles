@@ -1,26 +1,22 @@
-{% include "../../common/zoom.mapcss" %}
-{% include "../../common/pixel_per_metre.mapcss" %}
-{% from "../../common/pixel_per_metre.mapcss" import pixel_per_metre %}
-
 /* # Arrows and roadmarks */
 /* ## Constants */
-{% set f_arrow_leftthrough = "mapstyle/symbols/traffic_signs/arrows/forward/left;through.svg" | data_uri %}
-{% set f_arrow_left = "mapstyle/symbols/traffic_signs/arrows/forward/left.svg" | data_uri %}
-{% set f_arrow_mergetoleft = "mapstyle/symbols/traffic_signs/arrows/forward/merge_to_left.svg" | data_uri %}
-{% set f_arrow_mergetoright = "mapstyle/symbols/traffic_signs/arrows/forward/merge_to_right.svg" | data_uri %}
-{% set f_arrow_right = "mapstyle/symbols/traffic_signs/arrows/forward/right.svg" | data_uri %}
-{% set f_arrow_through = "mapstyle/symbols/traffic_signs/arrows/forward/through.svg" | data_uri %}
-{% set f_arrow_throughright = "mapstyle/symbols/traffic_signs/arrows/forward/through;right.svg" | data_uri %}
+{% set f_arrow_leftthrough  = "strassenraumkarte-neukoelln/mapstyle/symbols/traffic_signs/arrows/left;through.svg"    | data_uri | replace_svg_color("#d0d0d0", "#ffffff") | rotate_svg(90) %}
+{% set f_arrow_left         = "strassenraumkarte-neukoelln/mapstyle/symbols/traffic_signs/arrows/left.svg"            | data_uri | replace_svg_color("#d0d0d0", "#ffffff") | rotate_svg(90) %}
+{% set f_arrow_mergetoleft  = "strassenraumkarte-neukoelln/mapstyle/symbols/traffic_signs/arrows/merge_to_left.svg"   | data_uri | replace_svg_color("#d0d0d0", "#ffffff") | rotate_svg(90) %}
+{% set f_arrow_mergetoright = "strassenraumkarte-neukoelln/mapstyle/symbols/traffic_signs/arrows/merge_to_right.svg"  | data_uri | replace_svg_color("#d0d0d0", "#ffffff") | rotate_svg(90) %}
+{% set f_arrow_right        = "strassenraumkarte-neukoelln/mapstyle/symbols/traffic_signs/arrows/right.svg"           | data_uri | replace_svg_color("#d0d0d0", "#ffffff") | rotate_svg(90) %}
+{% set f_arrow_through      = "strassenraumkarte-neukoelln/mapstyle/symbols/traffic_signs/arrows/through.svg"         | data_uri | replace_svg_color("#d0d0d0", "#ffffff") | rotate_svg(90) %}
+{% set f_arrow_throughright = "strassenraumkarte-neukoelln/mapstyle/symbols/traffic_signs/arrows/through;right.svg"   | data_uri | replace_svg_color("#d0d0d0", "#ffffff") | rotate_svg(90) %}
 
-{% set b_arrow_leftthrough = "mapstyle/symbols/traffic_signs/arrows/backward/left;through.svg" | data_uri %}
-{% set b_arrow_left = "mapstyle/symbols/traffic_signs/arrows/backward/left.svg" | data_uri %}
-{% set b_arrow_mergetoleft = "mapstyle/symbols/traffic_signs/arrows/backward/merge_to_left.svg" | data_uri %}
-{% set b_arrow_mergetoright = "mapstyle/symbols/traffic_signs/arrows/backward/merge_to_right.svg" | data_uri %}
-{% set b_arrow_right = "mapstyle/symbols/traffic_signs/arrows/backward/right.svg" | data_uri %}
-{% set b_arrow_through = "mapstyle/symbols/traffic_signs/arrows/backward/through.svg" | data_uri %}
-{% set b_arrow_throughright = "mapstyle/symbols/traffic_signs/arrows/backward/through;right.svg" | data_uri %}
+{% set b_arrow_leftthrough  = "strassenraumkarte-neukoelln/mapstyle/symbols/traffic_signs/arrows/left;through.svg"   | data_uri | replace_svg_color("#d0d0d0", "#ffffff") | rotate_svg(270) %}
+{% set b_arrow_left         = "strassenraumkarte-neukoelln/mapstyle/symbols/traffic_signs/arrows/left.svg"           | data_uri | replace_svg_color("#d0d0d0", "#ffffff") | rotate_svg(270) %}
+{% set b_arrow_mergetoleft  = "strassenraumkarte-neukoelln/mapstyle/symbols/traffic_signs/arrows/merge_to_left.svg"  | data_uri | replace_svg_color("#d0d0d0", "#ffffff") | rotate_svg(270) %}
+{% set b_arrow_mergetoright = "strassenraumkarte-neukoelln/mapstyle/symbols/traffic_signs/arrows/merge_to_right.svg" | data_uri | replace_svg_color("#d0d0d0", "#ffffff") | rotate_svg(270) %}
+{% set b_arrow_right        = "strassenraumkarte-neukoelln/mapstyle/symbols/traffic_signs/arrows/right.svg"          | data_uri | replace_svg_color("#d0d0d0", "#ffffff") | rotate_svg(270) %}
+{% set b_arrow_through      = "strassenraumkarte-neukoelln/mapstyle/symbols/traffic_signs/arrows/through.svg"        | data_uri | replace_svg_color("#d0d0d0", "#ffffff") | rotate_svg(270) %}
+{% set b_arrow_throughright = "strassenraumkarte-neukoelln/mapstyle/symbols/traffic_signs/arrows/through;right.svg"  | data_uri | replace_svg_color("#d0d0d0", "#ffffff") | rotate_svg(270) %}
 
-{% set roadmarking_bus = "mapstyle/symbols/traffic_signs/road_marking/bus.svg" | data_uri %}
+{% set roadmarking_bus      = "custom-assets/bus.svg"               | data_uri %}
 
 {% set arrow_spacing = '5.5*(' ~ pixel_per_metre ~ ')' %}
 {% set roadmark_width = '5.5*(' ~ pixel_per_metre ~ ')' %}
@@ -35,14 +31,14 @@
 way[highway][oneway=yes         ][lanes                            ],
 way[highway][junction=roundabout][lanes                            ]{ f_lanes: eval(tag(lanes)); b_lanes: 0; }
 way[highway][oneway=-1          ][lanes                            ]{ b_lanes: eval(tag(lanes)); f_lanes: 0; }
-way[highway][!oneway            ]["lanes:forward"]["lanes:backward"]{ f_lanes: eval(tag("lanes:forward")); b_lanes: eval(tag("lanes:backward")); }
+way[highway]["lanes:forward"]["lanes:backward"]{ f_lanes: eval(tag("lanes:forward")); b_lanes: eval(tag("lanes:backward")); }
 
 /* f_lanes_width, b_lanes_width - width of forward and backward lanes */
 way[highway][oneway=yes         ][lanes           ]["width:lanes"         ],
 way[highway][junction=roundabout][lanes           ]["width:lanes"         ]{ f_lanes_width: eval(split("|", tag("width:lanes"         ))); }
-way[highway][!oneway            ]["lanes:forward" ]["width:lanes:forward" ]{ f_lanes_width: eval(split("|", tag("width:lanes:forward" ))); }
+way[highway]["lanes:forward" ]["width:lanes:forward" ]{ f_lanes_width: eval(split("|", tag("width:lanes:forward" ))); }
 way[highway][oneway=-1          ][lanes           ]["width:lanes"         ]{ b_lanes_width: eval(split("|", tag("width:lanes"         ))); }
-way[highway][!oneway            ]["lanes:backward"]["width:lanes:backward"]{ b_lanes_width: eval(split("|", tag("width:lanes:backward"))); }
+way[highway]["lanes:backward"]["width:lanes:backward"]{ b_lanes_width: eval(split("|", tag("width:lanes:backward"))); }
 
 way[highway][lanes][width] { lanes_width: eval(tag(width)/tag(lanes)); }
 
@@ -55,9 +51,9 @@ way[highway][junction=roundabout]["turn:lanes"]{ f_turns: eval(split("|",tag("tu
 way[highway][oneway=-1]["turn"]{ b_turns: eval(split("|",tag("turn"))); }
 way[highway][oneway=-1]["turn:lanes"]{ b_turns: eval(split("|",tag("turn:lanes"))); }
 
-way[highway][!oneway]["turn:lanes:forward"]{ f_turns: eval(split("|",tag("turn:lanes:forward"))); }
+way[highway]["turn:lanes:forward"]{ f_turns: eval(split("|",tag("turn:lanes:forward"))); }
 
-way[highway][!oneway]["turn:lanes:backward"]{ b_turns: eval(split("|",tag("turn:lanes:backward"))); }
+way[highway]["turn:lanes:backward"]{ b_turns: eval(split("|",tag("turn:lanes:backward"))); }
 
 /* f_changes, b_changes - list of forward and backward lane changes */
 way[highway][oneway=yes]["change:lanes"],
@@ -65,9 +61,9 @@ way[highway][junction=roundabout]["change:lanes"]{ f_changes: eval(split("|",tag
 
 way[highway][oneway=-1]["change:lanes"]{ b_changes: eval(split("|",tag("change:lanes"))); }
 
-way[highway][!oneway]["change:lanes:forward"]{ f_changes: eval(split("|",tag("change:lanes:forward"))); }
+way[highway]["change:lanes:forward"]{ f_changes: eval(split("|",tag("change:lanes:forward"))); }
 
-way[highway][!oneway]["change:lanes:backward"]{ b_changes: eval(split("|",tag("change:lanes:backward"))); }
+way[highway]["change:lanes:backward"]{ b_changes: eval(split("|",tag("change:lanes:backward"))); }
 
 /* f_buslanes - list of forward bus lanes */
 way[highway][oneway][bus=designated]{ f_buslane: tag("bus"); }
@@ -98,7 +94,7 @@ way[highway][prop(f_lanes, default)>={{ i }}]::fRoadmark{{ i }} {
 	repeat-image-spacing: eval(prop(roadmark) == "bus" ? 50*({{ pixel_per_metre }}) : prop(repeat-image-spacing));
 	repeat-image-phase: eval(prop(roadmark) == "bus" ? -15*({{ pixel_per_metre }}) : prop(repeat-image-phase));
 
-	repeat-image: eval(prop(roadmark)=="left;through"        ? "{{ f_arrow_left }}"        : prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="left;through"        ? "{{ f_arrow_leftthrough }}" : prop(repeat-image));
 	repeat-image: eval(prop(roadmark)=="left"                ? "{{ f_arrow_left }}"        : prop(repeat-image));
 	repeat-image: eval(prop(roadmark)=="slight_left"		 ? "{{ f_arrow_left }}"        : prop(repeat-image));
 	repeat-image: eval(prop(roadmark)=="merge_to_left"       ? "{{ f_arrow_mergetoleft }}" : prop(repeat-image));
@@ -137,7 +133,7 @@ way[highway][prop(b_lanes, default)>={{ i }}]::bRoadmark{{ i }} {
 	repeat-image-spacing: eval(prop(roadmark) == "bus" ? 50*({{ pixel_per_metre }}) : prop(repeat-image-spacing));
 	repeat-image-phase: eval(prop(roadmark) == "bus" ? -15*({{ pixel_per_metre }}) : prop(repeat-image-phase));
 
-	repeat-image: eval(prop(roadmark)=="left;through"        ? "{{ b_arrow_left }}"        : prop(repeat-image));
+	repeat-image: eval(prop(roadmark)=="left;through"        ? "{{ b_arrow_leftthrough }}" : prop(repeat-image));
 	repeat-image: eval(prop(roadmark)=="left"                ? "{{ b_arrow_left }}"        : prop(repeat-image));
 	repeat-image: eval(prop(roadmark)=="slight_left"		 ? "{{ b_arrow_left }}"        : prop(repeat-image));
 	repeat-image: eval(prop(roadmark)=="merge_to_left"       ? "{{ b_arrow_mergetoleft }}" : prop(repeat-image));

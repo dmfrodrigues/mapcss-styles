@@ -1,0 +1,127 @@
+setting::pixel_per_metre_at_z20 {
+	type: double;
+	label: tr("Set the number of pixels per meter at zoom level20 (z20)");
+	default: 9;
+}
+
+*|z16  { pixel_per_metre: eval(setting("pixel_per_metre_at_z20")/16); }
+*|z17  { pixel_per_metre: eval(setting("pixel_per_metre_at_z20")/8); }
+*|z18  { pixel_per_metre: eval(setting("pixel_per_metre_at_z20")/4); }
+*|z19  { pixel_per_metre: eval(setting("pixel_per_metre_at_z20")/2); }
+*|z20  { pixel_per_metre: eval(setting("pixel_per_metre_at_z20")); }
+*|z21  { pixel_per_metre: eval(setting("pixel_per_metre_at_z20")*2); }
+*|z22  { pixel_per_metre: eval(setting("pixel_per_metre_at_z20")*4); }
+*|z23  { pixel_per_metre: eval(setting("pixel_per_metre_at_z20")*8); }
+*|z24  { pixel_per_metre: eval(setting("pixel_per_metre_at_z20")*16); }
+*|z25  { pixel_per_metre: eval(setting("pixel_per_metre_at_z20")*32); }
+*|z26- { pixel_per_metre: eval(setting("pixel_per_metre_at_z20")*64); }
+
+/* Surfaces */
+
+*::*{
+	fill-extent: ;
+}
+
+*[surface=sett],
+*[surface=asphalt],
+*[surface=dirt],
+*[landuse=grass]
+{
+	opacity: 0; width: 1;
+}
+
+*[surface=sett]:closed::*,
+*[surface=asphalt]:closed::*,
+*[surface=dirt]:closed::*,
+*[landuse=grass]:closed::*
+{
+	fill-opacity: 1;
+}
+
+area[surface="sett"]:closed::color{ fill-color: #909090; }
+area[surface="asphalt"]:closed::color { fill-color: #707070;} area[surface=asphalt][colour]:closed::color { fill-color: eval(tag(colour));}
+area[surface="dirt"]:closed::color{ fill-color: #FF6100; }
+area[landuse=grass]:closed::color { fill-color: #424D3C;}
+
+area[surface="sett"][material=marble]:closed::material{ fill-opacity: 1.0; fill-image: "mapstyle/textures/marble.jpg"; }
+
+area[surface="sett"]:closed::texture{ fill-opacity: 0.2; fill-image: "../strassenraumkarte-neukoelln/mapstyle/textures/surface/sett.png"; }
+area[surface="asphalt"]:closed::texture{ fill-opacity: 0.05; fill-image: "../strassenraumkarte-neukoelln/mapstyle/textures/surface/asphalt.png"; }
+area[surface=dirt]:closed::texture{ fill-opacity: 0.5; fill-image: "custom-assets/textures/dirt.jpg"; }
+area[landuse=grass]:closed::texture{ fill-opacity: 0.25; fill-image: "../strassenraumkarte-neukoelln/mapstyle/textures/grass.png"; }
+
+/* Trees */
+
+node[natural=tree]{
+	tree_radius: 3.25;
+
+	symbol-shape: circle;
+	symbol-size: eval(prop(tree_radius)*0.75*prop(pixel_per_metre,"default"));
+	symbol-fill-color: #90B27D;
+	symbol-stroke-color: #A7CA8F;
+	symbol-stroke-width: eval(prop(tree_radius)*0.25*prop(pixel_per_metre,"default"));
+}
+
+node[natural=tree][leaf_type=broadleaved]{
+	icon-image: "../strassenraumkarte-neukoelln/mapstyle/symbols/trees/broadleaved.png";
+	icon-width: eval(prop(tree_radius)*prop(pixel_per_metre,"default"));
+}
+
+/* Kerbs */
+way[barrier=kerb]{
+	color: #000000;
+	width: 1.0;
+}
+way[barrier=kerb]::shadow{
+	color: #000000;
+	width: eval(0.4*prop(pixel_per_metre,"default"));
+	offset: eval(-0.2*prop(pixel_per_metre,"default"));
+	opacity: 0.3;
+	z-index: 1;
+}
+
+/* Dirt paths */
+way[highway][surface="dirt"]!:closed{
+	width: eval(0.5*tag("width")*prop(pixel_per_metre,"default"));
+	color: #FF6100;
+	opacity: 1;
+}
+
+/* Hide stuff */
+
+area[landuse=residential],
+area[leisure=garden]{
+	opacity: 0; width: 1;
+}
+
+node[highway=crossing] {
+	opacity: 0;
+}
+
+/* Others */
+
+way[amenity=bench]::*{ dashes: 10000; }
+way[amenity=bench]{
+	color: eval(tag(colour));
+	width: eval(0.5*tag(length)*prop(pixel_per_metre,"default"));
+}
+way[amenity=bench]::bench_backrest{
+	fill-color: black;
+	opacity: 0.5;
+	width: eval(0.5*0.333*tag(length)*prop(pixel_per_metre,"default"));
+	offset: eval(0.5*0.333*tag(length)*prop(pixel_per_metre,"default"));
+}
+
+way[building] {
+	fill-color: #f0f0f0;
+	z-index: 1;
+}
+
+/* Crossings */
+
+way[highway=footway][footway=crossing]["crossing:markings"=zebra] {
+	color: white;
+	opacity: 1;
+	width: eval(tag("width")*prop(pixel_per_metre,"default"));
+	dashes: eval(0.5*prop(pixel_per_metre,"default"));
+}

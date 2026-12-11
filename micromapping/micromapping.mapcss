@@ -1,0 +1,220 @@
+{% include "../common/zoom.mapcss" %}
+{% include "../common/pixel_per_metre.mapcss" %}
+{% from "../common/pixel_per_metre.mapcss" import pixel_per_metre %}
+
+{% include "lanes_and_roadmarks.mapcss" %}
+
+way["area:highway"=footway],
+relation["area:highway"=footway],
+way[area=yes][highway=pedestrian],
+relation[highway=pedestrian],
+way["area:highway"=traffic_island],
+relation["area:highway"=traffic_island],
+way["area:highway"=living_street],
+relation["area:highway"=living_street]
+{
+	set .footway-area;
+}
+
+way[highway=footway][area=yes],
+relation[highway=footway]
+{
+	set .footway-area;
+}
+
+way[highway=footway],
+way[highway=pedestrian],
+way[highway=path],
+way[highway=cycleway] {
+	set .footway;
+}
+
+/* # Crossings */
+
+way[highway=footway][footway=crossing]::*,
+way[highway=cycleway][cycleway=crossing]::* {
+	major-z-index: -1.0;
+}
+
+way[highway=footway][footway=crossing]["abandoned:railway"=rail]::core_railway,
+way[highway=cycleway][cycleway=crossing]["abandoned:railway"=rail]::core_railway {
+	opacity: 0;
+}
+
+way[highway=footway][footway=crossing]["crossing:markings"],
+way[highway=cycleway][cycleway=crossing]["crossing:markings"] { /* Base layer */
+	width: eval(tag("width")*({{ pixel_per_metre }}));
+	dashes: 1, 0;
+}
+
+/* ## Zebra */
+
+way[highway=footway][footway=crossing]["crossing:markings"=zebra]::crossingPaint1,
+way[highway=cycleway][cycleway=crossing]["crossing:markings"=zebra]::crossingPaint1 {
+	color: white;
+	major-z-index: 1.0;
+	dashes: eval(0.5*({{ pixel_per_metre }}));
+	width: eval(tag("width")*({{ pixel_per_metre }}));
+}
+
+/* ## Dashes */
+
+way[highway=footway][footway=crossing]["crossing:markings"=dashes]::crossingPaint1,
+way[highway=cycleway][cycleway=crossing]["crossing:markings"=dashes]::crossingPaint1 {
+	color: white;
+	object-z-index:1.0;
+	dashes: eval(0.5*({{ pixel_per_metre }}));
+	width: eval(0.2*({{ pixel_per_metre }}));
+	offset: eval((tag("width")*0.5-0.1)*({{ pixel_per_metre }}));
+}
+way[highway=footway][footway=crossing]["crossing:markings"=dashes]::crossingPaint2,
+way[highway=cycleway][cycleway=crossing]["crossing:markings"=dashes]::crossingPaint2 {
+	color: white;
+	object-z-index:1.0;
+	dashes: eval(0.5*({{ pixel_per_metre }}));
+	width: eval(0.2*({{ pixel_per_metre }}));
+	offset: eval(-(tag("width")*0.5-0.1)*({{ pixel_per_metre }}));
+}
+
+/* ## Lines */
+
+way[highway=footway][footway=crossing]["crossing:markings"=lines]::crossingPaint1,
+way[highway=cycleway][cycleway=crossing]["crossing:markings"=lines]::crossingPaint1 {
+	color: white;
+	object-z-index:1.0;
+	width: eval(0.2*({{ pixel_per_metre }}));
+	offset: eval((tag("width")*0.5-0.1)*({{ pixel_per_metre }}));
+}
+way[highway=footway][footway=crossing]["crossing:markings"=lines]::crossingPaint2,
+way[highway=cycleway][cycleway=crossing]["crossing:markings"=lines]::crossingPaint2 {
+	color: white;
+	object-z-index:1.0;
+	width: eval(0.2*({{ pixel_per_metre }}));
+	offset: eval(-(tag("width")*0.5-0.1)*({{ pixel_per_metre }}));
+}
+
+/* ## Crossings with tables */
+
+way[highway=footway][footway=crossing][traffic_calming=table]::tablePaint1,
+way[highway=cycleway][cycleway=crossing][traffic_calming=table]::tablePaint1 {
+	object-z-index:0.5;
+	width: eval(1.0*({{ pixel_per_metre }}));
+	offset: eval((tag("width")*0.5+0.25+1.1)*({{ pixel_per_metre }}));
+}
+way[highway=footway][footway=crossing][traffic_calming=table]::tablePaint2,
+way[highway=cycleway][cycleway=crossing][traffic_calming=table]::tablePaint2 {
+	color: white;
+	object-z-index:1.0;
+	dashes: eval(0.5*({{ pixel_per_metre }}));
+	width: eval(0.5*({{ pixel_per_metre }}));
+	offset: eval((tag("width")*0.5+0.5+1.1)*({{ pixel_per_metre }}));
+}
+way[highway=footway][footway=crossing][traffic_calming=table]::tablePaint3,
+way[highway=cycleway][cycleway=crossing][traffic_calming=table]::tablePaint3 {
+	color: white;
+	object-z-index:1.0;
+	dashes: eval(0.5*({{ pixel_per_metre }}));
+	dashes-offset: eval(0.5*({{ pixel_per_metre }}));
+	width: eval(0.5*({{ pixel_per_metre }}));
+	offset: eval((tag("width")*0.5+1.1)*({{ pixel_per_metre }}));
+}
+way[highway=footway][footway=crossing][traffic_calming=table]::tablePaint4,
+way[highway=cycleway][cycleway=crossing][traffic_calming=table]::tablePaint4 {
+	object-z-index:0.5;
+	width: eval(1.0*({{ pixel_per_metre }}));
+	offset: eval(-(tag("width")*0.5+0.25+1.1)*({{ pixel_per_metre }}));
+}
+way[highway=footway][footway=crossing][traffic_calming=table]::tablePaint5,
+way[highway=cycleway][cycleway=crossing][traffic_calming=table]::tablePaint5 {
+	color: white;
+	object-z-index:1.0;
+	dashes: eval(0.5*({{ pixel_per_metre }}));
+	width: eval(0.5*({{ pixel_per_metre }}));
+	offset: eval(-(tag("width")*0.5+0.5+1.1)*({{ pixel_per_metre }}));
+}
+way[highway=footway][footway=crossing][traffic_calming=table]::tablePaint6,
+way[highway=cycleway][cycleway=crossing][traffic_calming=table]::tablePaint6 {
+	color: white;
+	object-z-index:1.0;
+	dashes: eval(0.5*({{ pixel_per_metre }}));
+	dashes-offset: eval(0.5*({{ pixel_per_metre }}));
+	width: eval(0.5*({{ pixel_per_metre }}));
+	offset: eval(-(tag("width")*0.5+1.1)*({{ pixel_per_metre }}));
+}
+
+/* #  Footway surfaces */
+
+*.footway-area[	surface="sett"]{ fill-image: "custom-assets/sett-transparent.png";}
+*.footway[		surface="sett"]{ color: #6060ff; }
+
+*.footway-area[	surface="concrete"]{ fill-image: "custom-assets/concrete-transparent.png";}
+*.footway[		surface="concrete"]{ color: #ff4040;}
+
+*.footway-area[	surface="concrete:plates"]{	fill-image: "custom-assets/concrete-plates-transparent.png";}
+*.footway[		surface="concrete:plates"]{	color: #ff0000;}
+
+*.footway-area[	surface="paving_stones"]{ fill-image: "custom-assets/paving-stones-transparent.png";}
+*.footway[		surface="paving_stones"]{ color: #ff00ff; }
+
+*.footway-area[	surface="dirt"]{ fill-image: "custom-assets/dirt-transparent.png"; }
+*.footway[		surface="dirt"]{ color: #964B00; }
+
+*.footway-area[	surface="asphalt"]{ fill-image: "custom-assets/asphalt-transparent.png"; }
+*.footway[		surface="asphalt"]{ color: black; }
+
+/* # Parking */
+
+/* ## Generics */
+way[highway]["parking:right"=~/^(no|lane|street_side)$/],
+way[highway]["parking:both"=~/^(no|lane|street_side)$/] { set .hasParkingRight; }
+way[highway]["parking:left"=~/^(no|lane|street_side)$/],
+way[highway]["parking:both"=~/^(no|lane|street_side)$/] { set .hasParkingLeft; }
+
+way|z18-[highway][is_prop_set("hasParkingRight", "default")]::layerParkingRight { offset: eval(-tag("width")*0.5*({{ pixel_per_metre }})); }
+way|z18-[highway][is_prop_set("hasParkingLeft", "default")]::layerParkingLeft { offset: eval(tag("width")*0.5*({{ pixel_per_metre }})); }
+
+/* ## No parking */
+way[highway]["parking:both"="no"]{ set .parkingLeftNo; set .parkingRightNo; }
+way[highway]["parking:right"="no"]{ set .parkingRightNo; }
+way[highway]["parking:left"="no"]{ set .parkingLeftNo; }
+
+way|z18-[is_prop_set("parkingRightNo", "default")]::layerParkingRight { color: #ff0000; width: 2; }
+way|z18-[is_prop_set("parkingLeftNo", "default")]::layerParkingLeft { color: #ff0000;  width: 2; }
+
+/* ## Parking in lane */
+way[highway]["parking:both"="lane"]{ set .parkingLeftLane; set .parkingRightLane; }
+way[highway]["parking:right"="lane"]{ set .parkingRightLane; }
+way[highway]["parking:left"="lane"]{ set .parkingLeftLane; }
+
+way|z18-[is_prop_set("parkingRightLane", "default")]::layerParkingRight { color: #00ff00; width: 2; }
+way|z18-[is_prop_set("parkingLeftLane", "default")]::layerParkingLeft { color: #00ff00;  width: 2; }
+
+/* ## Parking on street side */
+way[highway]["parking:both"="street_side"]{ set .parkingLeftStreetSide; set .parkingRightStreetSide; }
+way[highway]["parking:right"="street_side"]{ set .parkingRightStreetSide; }
+way[highway]["parking:left"="street_side"]{ set .parkingLeftStreetSide; }
+
+way|z18-[is_prop_set("parkingRightStreetSide", "default")]::layerParkingRight { color: #00ff00; width: 2; dashes: 20, 10; }
+way|z18-[is_prop_set("parkingLeftStreetSide", "default")]::layerParkingLeft { color: #00ff00;  width: 2; dashes: 20, 10; }
+
+/* ## Road markings */
+way[road_marking=restriction][pattern=stripes], way[road_marking=restriction][pattern=chevron],
+relation[road_marking=restriction][pattern=stripes], relation[road_marking=restriction][pattern=chevron]{
+	fill-image: "custom-assets/stripes-transparent.png";
+	fill-extent: none;
+	color: white;
+	z-index:-10.0;
+	width: eval(0.18*({{ pixel_per_metre }}));
+}
+
+way[road_marking=restriction][pattern=crosshatch],
+relation[road_marking=restriction][pattern=crosshatch]{
+	fill-image: "custom-assets/crosshatch-transparent.png";
+	color: eval(has_tag_key("colour")?tag("colour"):"white");
+	z-index:-10.0;
+	width: eval(0.2*({{ pixel_per_metre }}));
+}
+way[road_marking=restriction][pattern=crosshatch][colour=yellow],
+relation[road_marking=restriction][pattern=crosshatch][colour=yellow]{
+	fill-image: "custom-assets/crosshatch-transparent-yellow.png";
+}

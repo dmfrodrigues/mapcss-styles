@@ -1,0 +1,3 @@
+[submodule "micromapping/strassenraumkarte-neukoelln"]
+	path = micromapping/strassenraumkarte-neukoelln
+	url = https://github.com/osmberlin/strassenraumkarte-neukoelln.git

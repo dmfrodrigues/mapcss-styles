@@ -11,23 +11,16 @@ UNIFILAR = \
 	power/unifilar/shunt_capacitor.svg \
 	power/unifilar/power_switch.svg \
 	power/unifilar/generator.svg
-ARROW_SYMBOLS_DIR = micromapping/neukolln-custom/mapstyle/symbols/traffic_signs
+ARROW_SYMBOLS_DIR = micromapping/strassenraumkarte-neukoelln/mapstyle/symbols/traffic_signs/arrows
 ARROW_SYMBOLS = \
-	$(ARROW_SYMBOLS_DIR)/arrows/forward/left;through.svg \
-	$(ARROW_SYMBOLS_DIR)/arrows/forward/left.svg \
-	$(ARROW_SYMBOLS_DIR)/arrows/forward/merge_to_left.svg \
-	$(ARROW_SYMBOLS_DIR)/arrows/forward/merge_to_right.svg \
-	$(ARROW_SYMBOLS_DIR)/arrows/forward/right.svg \
-	$(ARROW_SYMBOLS_DIR)/arrows/forward/through.svg \
-	$(ARROW_SYMBOLS_DIR)/arrows/forward/through;right.svg \
-	$(ARROW_SYMBOLS_DIR)/arrows/backward/left;through.svg \
-	$(ARROW_SYMBOLS_DIR)/arrows/backward/left.svg \
-	$(ARROW_SYMBOLS_DIR)/arrows/backward/merge_to_left.svg \
-	$(ARROW_SYMBOLS_DIR)/arrows/backward/merge_to_right.svg \
-	$(ARROW_SYMBOLS_DIR)/arrows/backward/right.svg \
-	$(ARROW_SYMBOLS_DIR)/arrows/backward/through.svg \
-	$(ARROW_SYMBOLS_DIR)/arrows/backward/through;right.svg \
-	$(ARROW_SYMBOLS_DIR)/road_marking/bus.svg
+	$(ARROW_SYMBOLS_DIR)/left;through.svg \
+	$(ARROW_SYMBOLS_DIR)/left.svg \
+	$(ARROW_SYMBOLS_DIR)/merge_to_left.svg \
+	$(ARROW_SYMBOLS_DIR)/merge_to_right.svg \
+	$(ARROW_SYMBOLS_DIR)/right.svg \
+	$(ARROW_SYMBOLS_DIR)/through.svg \
+	$(ARROW_SYMBOLS_DIR)/through;right.svg \
+	micromapping/custom-assets/bus.svg
 
 all: \
 	power/unifilar/unifilar.josm.mapcss \
@@ -35,7 +28,7 @@ all: \
 	power/eda/eda.josm.mapcss \
 	power/eem/eem.josm.mapcss \
 	power/openinframap/openinframap.josm.mapcss \
-	micromapping/neukolln-custom/lanes_and_roadmarks.josm.mapcss
+	micromapping/micromapping.josm.mapcss
 
 watch:
 	find . \( -name .git -o -name .venv -o -name __pycache__ \) -prune -o -type f ! -name '*.josm.mapcss' ! -name '*.josm.mapcss.*' -print | entr -n make -B all
@@ -80,8 +73,9 @@ power/openinframap/openinframap.josm.mapcss: \
 	preprocess.py
 	$(PYTHON) preprocess.py "$<" > "$@"
 
-micromapping/neukolln-custom/lanes_and_roadmarks.josm.mapcss: \
-	micromapping/neukolln-custom/lanes_and_roadmarks.mapcss \
+micromapping/micromapping.josm.mapcss: \
+	micromapping/micromapping.mapcss \
+	micromapping/lanes_and_roadmarks.mapcss \
 	common/pixel_per_metre.mapcss \
 	common/zoom.mapcss \
 	$(subst ;,\;,$(ARROW_SYMBOLS)) \
