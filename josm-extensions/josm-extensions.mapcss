@@ -1,0 +1,15 @@
+way[oneway=yes]::arrows,
+way|z14-[waterway=flowline]::arrows {
+    repeat-image: "oneway-arrow-transparent.png";
+    repeat-image-spacing: 45;
+    major-z-index: 4.0;
+}
+
+way[waterway=flowline] {
+    color: #7070ff;
+    width: 2;
+}
+
+node|z19-[man_made=column]{
+    icon-image: "column-white.png";
+}

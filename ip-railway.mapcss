@@ -1,0 +1,12 @@
+way[railway=rail]{
+    color: white;
+}
+way[railway=rail]::core_bridge{
+    opacity: 0;
+}
+way[railway=rail]::core_tunnel{
+    opacity: 0;
+}
+way[embankment=yes]{
+    repeat-image:none;
+}
