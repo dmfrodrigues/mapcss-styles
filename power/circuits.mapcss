@@ -26,7 +26,7 @@ setting::zoom_dashes {
 
 way[power=line], way["construction:power"=line],
 way[power=minor_line], way["construction:power"=minor_line],
-way[power=cable][circuits], way["construction:power"=cable] {
+way[power=cable], way["construction:power"=cable] {
     set .power_line;
 }
 
@@ -43,17 +43,16 @@ way.power_line[count(prop("t_voltages"))=1]{
 }
 
 {% for i in range(1, MAX_NUMBER_CIRCUITS + 1) -%}
-way[is_prop_set("power_line", "default")][prop("t_circuits", "default")>={{ i }}]::circuit{{ i }} { t_circuit_index: {{ i }}; }
-{% endfor -%}
-
-way[is_prop_set("power_line", "default")]::* {
-	offset: eval(prop(t_offset,"default")-setting(pixels_between_circuits)*(prop("t_circuit_index")-1));
-	t_voltage: eval(any(get(prop(t_voltages, "default"),(prop("t_circuit_index")-1)), prop("t_voltage", "default")));
+way[is_prop_set("power_line", "default")][prop("t_circuits", "default")>={{ i }}]::circuit{{ i }} {
+	offset: eval(prop(t_offset,"default")-setting(pixels_between_circuits)*({{ i }}-1));
+	t_voltage: eval(any(get(prop(t_voltages, "default"),({{ i }}-1)), prop("t_voltage", "default")));
 }
-
-way[is_prop_set("power_line", "default")][prop("zoom", "default") <= {{ zoom_dashes }}][prop("t_circuits", "default") > 1]::* {
+way[is_prop_set("power_line", "default")][prop("t_circuits", "default")>={{ i }}][prop("zoom", "default") <= {{ zoom_dashes }}]::circuit{{ i }} {
 	offset: 0;
 	dashes: eval(list(12, 12 * (min(prop("t_circuits", "default"), {{ MAX_NUMBER_CIRCUITS }}) - 1)));
 	dashes-offset: eval(12 * (min(prop("t_circuits", "default"), {{ MAX_NUMBER_CIRCUITS }}) - prop("t_circuit_index")));
 	linecap: none;
 }
+{% endfor -%}
+
+
