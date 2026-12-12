@@ -68,3 +68,12 @@ This style is inspired in the style used in EDA (Eletricidade dos Açores) docum
 | -------------------------------------------------------------------- |
 | ![Close-up of Foros Substation](power/eda/docs/subestacao-foros.png) |
 
+#### Empresa de Electricidade da Madeira
+
+[power/eem/eem.mapcss](power/eem/eem.mapcss)
+
+This style is inspired in the style used in EEM (Empresa de Electricidade da Madeira) documents. It is very similar in philosophy to the E-REDES style, in that it is minimally intrusive, building on the default JOSM style and enhancing it with specific visual cues for power infrastructure mapping in the Madeira archipelago.
+
+| Overview of Madeira Archipelago                                 | Close-up of Ribeira Brava                                      |
+| --------------------------------------------------------------- | -------------------------------------------------------------- |
+| ![Overview of Madeira Archipelago](power/eem/docs/overview.png) | ![Close-up of Ribeira Brava](power/eem/docs/ribeira-brava.png) |
