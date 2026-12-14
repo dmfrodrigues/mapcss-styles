@@ -9,6 +9,8 @@ circuits, each with their voltage value.
 This style allows up to {{ MAX_NUMBER_CIRCUITS }} circuits per power line.
 */
 
+{%set zoom_dashes_length = 12 %}
+
 setting::pixels_between_circuits {
 	type: double;
 	label: tr("Set the number of pixels between circuits");
@@ -49,10 +51,8 @@ way[is_prop_set("power_line", "default")][prop("t_circuits", "default")>={{ i }}
 }
 way[is_prop_set("power_line", "default")][prop("t_circuits", "default")>={{ i }}][prop("zoom", "default") <= {{ zoom_dashes }}]::circuit{{ i }} {
 	offset: 0;
-	dashes: eval(list(12, 12 * (min(prop("t_circuits", "default"), {{ MAX_NUMBER_CIRCUITS }}) - 1)));
-	dashes-offset: eval(12 * (min(prop("t_circuits", "default"), {{ MAX_NUMBER_CIRCUITS }}) - prop("t_circuit_index")));
+	dashes: eval(list({{ zoom_dashes_length }}, {{ zoom_dashes_length }} * (min(prop("t_circuits", "default"), {{ MAX_NUMBER_CIRCUITS }}) - 1)));
+	dashes-offset: eval({{ zoom_dashes_length }} * ({{ i }}-1));
 	linecap: none;
 }
 {% endfor -%}
-
-
