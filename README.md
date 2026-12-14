@@ -2,6 +2,19 @@
 
 This repository contains my custom MapCSS styles. They are especially designed for use with JOSM.
 
+## Installation
+
+The compiled styles are published at the following URLs. Add a URL in JOSM's Map Paint Styles preferences to use the style.
+
+| Recommended style name in JOSM | URL                                                                                      |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Micromapping                   | https://dmfrodrigues.github.io/mapcss-styles/micromapping/micromapping.josm.mapcss       |
+| Power/Unifilar                 | https://dmfrodrigues.github.io/mapcss-styles/power/unifilar/unifilar.josm.mapcss         |
+| Power/E-REDES                  | https://dmfrodrigues.github.io/mapcss-styles/power/edp/edp.josm.mapcss                   |
+| Power/OpenInfraMap             | https://dmfrodrigues.github.io/mapcss-styles/power/openinframap/openinframap.josm.mapcss |
+| Power/EDA                      | https://dmfrodrigues.github.io/mapcss-styles/power/eda/eda.josm.mapcss                   |
+| Power/EEM                      | https://dmfrodrigues.github.io/mapcss-styles/power/eem/eem.josm.mapcss                   |
+
 ## Contents
 
 - [pdf.mapcss](pdf.mapcss) - A MapCSS style for coloring ways imported from PDFs using the JOSM pdfimport plugin.
