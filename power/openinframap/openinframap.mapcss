@@ -35,11 +35,11 @@ This style is meant to be used standalone (disable the default JOSM style).
 
 {% include "../common.mapcss" %}
 
-{% set zoom_dashes = 9 %}
+{% set zoom_dashes = 11 %}
 {% include "../circuits.mapcss" %}
 
 {% macro interpolate(x, xmin, xmax, ymin, ymax) -%}
-({{ ymin }} + ({{ ymax }} - {{ ymin }}) * divided_by({{ x }} - {{ xmin }}, {{ xmax }} - {{ xmin }}))
+(({{ ymin }}) + (({{ ymax }}) - ({{ ymin }})) * divided_by(({{ x }}) - ({{ xmin }}), ({{ xmax }}) - ({{ xmin }})))
 {%- endmacro %}
 
 /* Water */
@@ -56,13 +56,16 @@ canvas {
 
 area[natural=water]{
 	fill-opacity: 1;
-	z-index: -7
+	z-index: -7;
 }
 
-way|z13-[waterway]{
+way|z10-[waterway]{
+	modifier: true;
 	color: #C0C8CE;
-	width: 1;
-	z-index: -7
+
+	width: eval(max({{ interpolate("prop(zoom)", 16, 20, 4, 12) }}, 1));
+
+	z-index: -7;
 }
 
 /* Land */
@@ -77,16 +80,24 @@ area[place=islet]
 }
 
 /* Borders */
-way[boundary=administrative][natural!=coastline][maritime!=yes]::core_boundary{
+relation[boundary=administrative][admin_level=2] > way[boundary=administrative][natural!=coastline][maritime!=yes]::core_boundary{
 	opacity: 1;
 	width: 3;
 	color: #E6CCCF;
 	dashes: 30,15;
-	z-index: -5
+	z-index: -5;
 }
 
-/* Substations */
-area|z14-[power=plant],
+/* Buildings */
+area[building],
+area[waterway=dam] {
+	fill-color: #E3E3E3;
+	fill-opacity: 1;
+	z-index: -3;
+}
+
+/* Substations and plants */
+area|z9-[power=plant],
 area|z14-[power=substation]
 {
 	extent: none;
@@ -94,7 +105,7 @@ area|z14-[power=substation]
 	color: black;
 }
 
-area|z14-[power=plant],
+area|z9-[power=plant],
 area|z14-["construction:power"=plant]
 {
 	fill-color: #6B5947;
@@ -110,7 +121,7 @@ area|z14-[power=substation]{
 }
 
 
-area|z14-[power=plant][location=underground],
+area|z9-[power=plant][location=underground],
 area|z14-[power=substation][location=underground]
 {
 	dashes: 9;
@@ -121,25 +132,130 @@ way[power=substation][voltage] {
 	t_voltage: eval(get(prop(t_voltages),0));
 }
 
+/* Substation symbol from zoomed-out perspective */
+way[power=substation][substation!=transition][get(split(";",tag("voltage")),0)>=30000] >[index=1] node|z6-13 {
+	t_voltage: eval(get(split(";",parent_tag("voltage")),0));
+}
+way[power=substation][substation!=transition][get(split(";",tag("voltage")),0)>= 30000] >[index=1] node|z12-13 {
+	symbol-stroke-width: 1;
+	symbol-stroke-color: black;
+	symbol-shape: circle;
+	symbol-size: eval(max({{ interpolate("prop(zoom)", 12, 13, 4, 5) }}, 1));
+}
+way[power=substation][substation!=transition][get(split(";",tag("voltage")),0)>= 52000] >[index=1] node|z12-13 {
+	symbol-stroke-width: 1;
+	symbol-stroke-color: black;
+	symbol-shape: circle;
+	symbol-size: eval(max({{ interpolate("prop(zoom)", 12, 13, 6, 7) }}, 1));
+}
+way[power=substation][substation!=transition][get(split(";",tag("voltage")),0)>=132000] >[index=1] node|z10-13 {
+	symbol-stroke-width: 1;
+	symbol-stroke-color: black;
+	symbol-shape: circle;
+	symbol-size: eval(max({{ interpolate("prop(zoom)", 11, 13, 6, 8) }}, 1));
+}
+way[power=substation][substation!=transition][get(split(";",tag("voltage")),0)>=220000] >[index=1] node|z6-13  {
+	symbol-stroke-width: 1;
+	symbol-stroke-color: black;
+	symbol-shape: circle;
+	symbol-size: eval(max({{ interpolate("prop(zoom)", 9, 13, 4, 10) }}, 1));
+}
+way[power=substation][substation!=transition][get(split(";",tag("voltage")),0)>=310000] >[index=1] node|z6-13  {
+	symbol-stroke-width: 1;
+	symbol-stroke-color: black;
+	symbol-shape: circle;
+	symbol-size: eval(max({{ interpolate("prop(zoom)", 9, 13, 6, 12) }}, 1));
+}
+
+/* Substation labels for high-voltage substations from zoomed-out perspective */
+way[power=substation][substation!=transition][get(split(";",tag("voltage")),0)>=132000] >[index=1] node|z12-13  {
+	text-color: black;
+	font-size: 11;
+	text-anchor-horizontal: center;
+    text-anchor-vertical: center;
+	text-offset-y: eval(-prop("symbol-size")/2-11);
+	text: eval(parent_tag(name));
+}
+way[power=substation][substation!=transition][get(split(";",tag("voltage")),0)>=132000] >[index=1] node|z13  {
+	text: eval(concat(parent_tag(name), " ", replace(prop(t_voltage)/1000, ".0", ""), " kV"));
+}
+
+way[power=substation][substation!=transition][get(split(";",tag("voltage")),0)>=220000] >[index=1] node|z10-13  {
+	text-color: black;
+	font-size: 11;
+	text-anchor-horizontal: center;
+    text-anchor-vertical: center;
+	text-offset-y: eval(-prop("symbol-size")/2-11);
+	text: eval(parent_tag(name));
+}
+way[power=substation][substation!=transition][get(split(";",tag("voltage")),0)>=220000] >[index=1] node|z13  {
+	text: eval(concat(parent_tag(name), " ", replace(prop(t_voltage)/1000, ".0", ""), " kV"));
+}
+
+/* Substation labels for high-voltage substations from zoomed-in perspective */
+way|z14-[power=substation][get(split(";",tag("voltage")),0)>=52000]{
+	text-color: black;
+	font-size: 12;
+	text-position: center;
+	text: eval(concat(tag(name), " ", replace(prop(t_voltage)/1000, ".0", ""), " kV"));
+}
+way|z14-[power=substation][get(split(";",tag("voltage")),0)>=132000]{
+	text-color: black;
+	font-size: 14;
+	text-position: center;
+	text: eval(concat(tag(name), " ", replace(prop(t_voltage)/1000, ".0", ""), " kV"));
+}
+
+way|z18-[power=substation][get(split(";",tag("voltage")),0)>=52000]{
+	text-position: center;
+}
+way|z18-[power=substation][get(split(";",tag("voltage")),0)>=132000]{
+	text-position: line;
+	text-offset: 11;
+}
+
+/* Portals */
+way|z15-[power=portal] {
+	color: #444444;
+	width: eval({{ interpolate("prop(zoom)", 16, 20, 3, 5) }});
+	linecap: square;
+}
+
 /* Power lines */
-
-
 way|z10-[is_prop_set(power_line, "default")]::*
 { width: 1; }
-
 
 way|z7-[is_prop_set(power_line, "default")]::* { width: eval(prop(t_voltage)>25000 ? 2 : prop(width)); }
 way|z0-[is_prop_set(power_line, "default")]::* { width: eval(prop(t_voltage)>132000 ? 2 : prop(width)); }
 
+way|z17-[is_prop_set(power_line, "default")]::* { width: eval(prop(t_voltage)>25000 ? 3 : prop(width)); }
+
 way|z7-9[is_prop_set(power_line, "default")]::* { width: eval(prop(t_voltage)>25000 ? 1 : prop(width)); }
 way|z0-9[is_prop_set(power_line, "default")]::* { width: eval(prop(t_voltage)>132000 ? 1 : prop(width)); }
+
+way[is_prop_set(power_line, "default")][line=busbar]::* { width: 1; }
+way[is_prop_set(power_line, "default")][line=bay   ]::* { width: 1; }
+
+/* Power line text */
+way|z13-[is_prop_set(power_line, "default")][!line][name] {
+	text-color: black;
+	font-size: eval({{ interpolate("prop(zoom)", 12, 20, 10, 14) }});
+	text: eval(concat(tag(name), " (", replace(replace(tag(voltage), "000;", "/"), "000", ""), " kV)"));
+	text-offset: eval(prop("font-size")+1);
+}
+way|z12-[is_prop_set(power_line, "default")][!line][name][get(split(";",tag("voltage")),0)>=132000] {
+	text-color: black;
+	font-size: eval({{ interpolate("prop(zoom)", 12, 20, 10, 14) }});
+	text: eval(concat(tag(name), " (", replace(replace(tag(voltage), "000;", "/"), "000", ""), " kV)"));
+	text-offset: eval(prop("font-size")+1);
+}
 
 /* Colors */
 
 way[power=line]::*, way["construction:power"=line]::*,
 way[power=minor_line]::*, way["construction:power"=minor_line]::*,
 way[power=cable]::*, way["construction:power"=cable]::*,
-way[power=substation]
+way[power=substation], way[power=substation] >[index=1] node
 {
     t_color: "#000000";
 	t_color: eval(prop("t_voltage") < 10000 ? "#7A7A85" : prop(t_color));
@@ -161,6 +277,43 @@ way[power=cable]::*, way["construction:power"=cable]::*
 
 way|z14-[power=substation] {
     fill-color: eval(prop(t_color));
+}
+
+way[power=substation] >[index=1] node {
+	symbol-fill-color: eval(prop(t_color));
+}
+
+/* Power towers and poles */
+node|z14-[power=tower]{
+	icon-image: "https://openinframap.org/icons/power_tower-44038f96.png";
+	icon-width: eval(max({{ interpolate("prop(zoom)", 16, 20, 18, 36) }}, 18));
+}
+way[power=line] > node|z14-[power=tower],
+way["construction:power"=line] > node|z14-[power=tower],
+way[power=minor_line] > node|z14-[power=tower],
+way["construction:power"=minor_line] > node|z14-[power=tower]
+{
+	icon-rotation: parent_way_angle();
+}
+
+node|z15-[power=pole]{
+	icon-image: "https://openinframap.org/icons/power_pole-e021f28b.png";
+	icon-width: eval({{ interpolate("prop(zoom)", 17, 19, 8, 12) }});
+}
+node|z15-[power=pole]["location:transition"=yes]{
+	icon-image: "https://openinframap.org/icons/power_pole_transition-8c05dc72.png";
+	icon-width: eval({{ interpolate("prop(zoom)", 17, 19, 13, 22) }});
+}
+node|z15-[power=pole]["location:transition"=yes][switch=mechanical]::switch_mechanical {
+	icon-image: "https://openinframap.org/icons/power_switch-c29a4b8e.png";
+	icon-width: eval({{ interpolate("prop(zoom, default)", 17, 19, 18, 26) }});
+	icon-rotation: -90deg;
+	icon-offset-y: eval(-0.6*prop("icon-width"));
+}
+node|z15-[power=pole][transformer=distribution]::transformer {
+	icon-image: "https://openinframap.org/icons/power_transformer-ddc58936.png";
+	icon-width: eval({{ interpolate("prop(zoom, default)", 17, 19, 18, 26) }});
+	icon-offset-x: eval(0.75*prop("icon-width"));
 }
 
 /* Generators */
@@ -185,18 +338,57 @@ node|z13-[power=generator]["generator:source"=solar]["generator:method"=photovol
 /* Tranformers */
 node|z16-[power=transformer] {
 	icon-image: "https://openinframap.org/icons/power_transformer-ddc58936.png";
-	icon-width: eval({{ interpolate("prop(zoom)", 16, 19, 10, 22) }});
+	icon-width: eval({{ interpolate("prop(zoom)", 16, 19, 10, 27) }});
+}
+node|z19-[power=transformer] {
+	text-color: black;
+	font-size: 12;
+	text-anchor-horizontal: center;
+	text-anchor-vertical: center;
+	text-offset-y: eval(-prop("icon-width", "default")/2-11);
+	text: eval(concat(replace(divided_by(tag("voltage:primary"), 1000), ".0", ""), "/", replace(divided_by(tag("voltage:secondary"), 1000), ".0", ""), " kV"));
+}
+node|z19-[power=transformer]::rating {
+	text-color: black;
+	font-size: 12;
+	text-anchor-horizontal: center;
+	text-anchor-vertical: center;
+	text-offset-y: eval(-prop("icon-width", "default")/2-24);
+	text: tag("rating");
+}
+
+/* Reactors */
+node|z16-[power=compensator][compensator=series_reactor] {
+	icon-image: "https://openinframap.org/icons/power_reactor-f32f5681.png";
+	icon-width: eval({{ interpolate("prop(zoom)", 16, 19, 6, 20) }});
+}
+/* Capacitors */
+node|z16-[power=compensator][compensator=shunt_capacitor] {
+	icon-image: "https://openinframap.org/icons/power_capacitor_shunt-b05a1e36.png";
+	icon-width: eval({{ interpolate("prop(zoom)", 16, 19, 6, 20) }});
+}
+node|z19-[power=compensator][compensator=shunt_capacitor] {
+	text-color: black;
+	font-size: 12;
+	text-anchor-horizontal: center;
+	text-anchor-vertical: center;
+	text-offset-y: eval(-prop("icon-width", "default")/2-11);
+	text: tag("rating");
+}
+
+/* Switches */
+node|z16-[power=switch] {
+	icon-image: "https://openinframap.org/icons/power_switch-c29a4b8e.png";
+	icon-width: eval({{ interpolate("prop(zoom)", 16, 19, 16, 25) }});
+}
+way[power=line] > node|z16-[power=switch],
+way[power=minor_line] > node|z16-[power=switch],
+way[power=cable] > node|z16-[power=switch]
+{
+	icon-rotation: eval(parent_way_angle()+90deg);
 }
 
 /* Power plants */
-area|z-13[power=plant],
-area|z-13[power=substation],
-area|z-13["construction:power"=plant],
-area|z-13["construction:power"=substation]{
-	opacity: 0;
-	fill-opacity: 0;
-}
-
 /* t_plant_output_w is the plant output, in watts. */
 *[power=plant]
 {
