@@ -105,6 +105,7 @@ way[highway=cycleway][cycleway=crossing]["crossing:markings"=lines]::crossingPai
 way[highway=footway][footway=crossing][traffic_calming=table]::tablePaint1,
 way[highway=cycleway][cycleway=crossing][traffic_calming=table]::tablePaint1 {
 	object-z-index:0.5;
+	linecap: eval(none);
 	width: eval(1.0*({{ pixel_per_metre }}));
 	offset: eval((tag("width")*0.5+0.25+1.1)*({{ pixel_per_metre }}));
 }
@@ -128,6 +129,7 @@ way[highway=cycleway][cycleway=crossing][traffic_calming=table]::tablePaint3 {
 way[highway=footway][footway=crossing][traffic_calming=table]::tablePaint4,
 way[highway=cycleway][cycleway=crossing][traffic_calming=table]::tablePaint4 {
 	object-z-index:0.5;
+	linecap: eval(none);
 	width: eval(1.0*({{ pixel_per_metre }}));
 	offset: eval(-(tag("width")*0.5+0.25+1.1)*({{ pixel_per_metre }}));
 }
